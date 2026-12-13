@@ -208,7 +208,8 @@
         padding: 4rem 0;
     }
 
-    .graph-container {
+    .graph-container,
+    .graph-container.glass-panel {
         height: 570px;
     }
 
@@ -220,7 +221,8 @@
 }
 
 @media (max-width: 580px) {
-    .graph-container {
+    .graph-container,
+    .graph-container.glass-panel {
         height: 550px;
         border-radius: 18px;
     }
@@ -237,7 +239,8 @@
 }
 
 @media (max-width: 420px) {
-    .graph-container {
+    .graph-container,
+    .graph-container.glass-panel {
         height: 530px;
         border-radius: 16px;
     }

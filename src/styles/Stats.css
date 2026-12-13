@@ -220,10 +220,23 @@
 }
 
 @media (max-width: 500px) {
+    .stats-dashboard {
+        padding: 0 1rem;
+    }
+
     .card-content {
         flex-direction: column;
         align-items: flex-start;
         gap: 1.5rem;
+    }
+
+    .main-stats-group {
+        width: 100%;
+        gap: 2rem;
+    }
+
+    .bar-chart-container {
+        width: 100%;
     }
 
     .main-stat .value {

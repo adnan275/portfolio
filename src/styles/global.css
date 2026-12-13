@@ -129,6 +129,21 @@ h6 {
     transform: translateY(-1px);
 }
 
+.btn-primary {
+    background: var(--gradient-crimson);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.32);
+}
+
+.btn-primary::before {
+    background: linear-gradient(135deg, #ff1f2d 0%, #e50914 100%);
+}
+
+.btn-primary:hover {
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(229, 9, 20, 0.48);
+}
+
 .btn-outline {
     background: transparent;
     color: var(--text-primary);
