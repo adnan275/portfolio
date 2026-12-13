@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import CountUp from '../components/CountUp';
 import '../styles/Stats.css';
 
 const DEFAULT_GH_DATA = { public_repos: 33 };
+const DEFAULT_GH_CONTRIBUTIONS = 536;
 const DEFAULT_LANGUAGES = [
     { name: 'JavaScript', count: 14 },
     { name: 'Python', count: 8 },
@@ -44,6 +46,7 @@ const setCachedItem = (key, data) => {
 
 const Stats = () => {
     const [githubData, setGithubData] = useState(() => getCachedItem('gh_user_stats', DEFAULT_GH_DATA));
+    const [contributions, setContributions] = useState(() => getCachedItem('gh_user_contribs', DEFAULT_GH_CONTRIBUTIONS));
     const [languages, setLanguages] = useState(() => getCachedItem('gh_repo_langs', DEFAULT_LANGUAGES));
     const [leetcodeData, setLeetcodeData] = useState(() => getCachedItem('lc_user_stats', DEFAULT_LEETCODE_DATA));
     const [loading, setLoading] = useState(false);
@@ -87,6 +90,21 @@ const Stats = () => {
                             setLanguages(sortedLangs);
                             setCachedItem('gh_repo_langs', sortedLangs);
                         }
+                    }
+                }
+            } catch (e) {
+                // Keep existing cached or default state
+            }
+
+            // 2b. Fetch GitHub Last-Year Contributions safely
+            try {
+                const contribResponse = await fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`);
+                if (contribResponse.ok) {
+                    const contribJson = await contribResponse.json();
+                    const total = contribJson?.total?.lastYear;
+                    if (typeof total === 'number' && total > 0) {
+                        setContributions(total);
+                        setCachedItem('gh_user_contribs', total);
                     }
                 }
             } catch (e) {
@@ -203,9 +221,15 @@ const Stats = () => {
                             <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer" className="profile-link">Profile →</a>
                         </div>
                         <div className="card-content">
-                            <div className="main-stat">
-                                <span className="value">{githubData?.public_repos || '--'}</span>
-                                <span className="label">Repositories</span>
+                            <div className="main-stats-group">
+                                <div className="main-stat">
+                                    <span className="value"><CountUp value={githubData?.public_repos} /></span>
+                                    <span className="label">Repositories</span>
+                                </div>
+                                <div className="main-stat">
+                                    <span className="value"><CountUp value={contributions} /></span>
+                                    <span className="label">Contributions</span>
+                                </div>
                             </div>
                             <div className="chart-container">
                                 {renderLanguagePie()}
@@ -232,7 +256,7 @@ const Stats = () => {
                         </div>
                         <div className="card-content">
                             <div className="main-stat">
-                                <span className="value">{leetcodeData?.totalSolved || '--'}</span>
+                                <span className="value"><CountUp value={leetcodeData?.totalSolved} /></span>
                                 <span className="label">Solved</span>
                             </div>
                             <div className="bar-chart-container">

@@ -5,8 +5,7 @@ const TypingAnimation = ({
         'an AI/ML Engineer',
         'a Full-Stack Developer',
         'a System Designer',
-        'an Algorithmic Problem Solver',
-        'a UI/UX Designer'
+        'an Algorithmic Problem Solver'
     ],
     typingSpeed = 85,
     deletingSpeed = 45,

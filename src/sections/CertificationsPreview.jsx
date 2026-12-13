@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { certifications } from '../data/certifications';
+import RollText from '../components/RollText';
 import '../styles/CertificationsPreview.css';
 
 const cardVariants = {
@@ -64,7 +65,8 @@ const CertificationsPreview = () => {
                     transition={{ duration: 0.5, delay: 0.3 }}
                 >
                     <Link to="/certifications" className="cert-preview-all">
-                        See full details →
+                        <RollText>See full details</RollText>
+                        <span aria-hidden="true"> →</span>
                     </Link>
                 </motion.div>
             </div>

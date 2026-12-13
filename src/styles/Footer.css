@@ -1,14 +1,16 @@
 .site-footer {
     border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 2rem 0;
+    padding: 2rem 0 0 0;
     color: var(--text-secondary);
     font-size: 0.9rem;
+    overflow: hidden;
 }
 
 .footer-content {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding-bottom: 1.5rem;
 }
 
 .copyright {
@@ -16,10 +18,44 @@
     color: var(--text-primary);
 }
 
+.footer-ghost-marquee {
+    width: 100%;
+    overflow: hidden;
+    padding: 0.25rem 0 0.9rem 0;
+    user-select: none;
+    pointer-events: none;
+}
+
+.footer-ghost-track {
+    display: flex;
+    width: max-content;
+    font-size: clamp(2rem, 4.5vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.04);
+    white-space: nowrap;
+    animation: footer-ghost-marquee 42s linear infinite;
+}
+
+@keyframes footer-ghost-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
 @media (max-width: 768px) {
     .footer-content {
         flex-direction: column;
         gap: 1rem;
         text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-ghost-track {
+        animation: none;
     }
 }

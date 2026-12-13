@@ -1,35 +1,35 @@
 :root {
-    --bg-primary: #000000;
-    --bg-secondary: #050505;
-    --bg-tertiary: #0a0a0a;
-    --bg-elevated: #111111;
+    --bg-primary: #08080a;
+    --bg-secondary: #101014;
+    --bg-tertiary: #141418;
+    --bg-elevated: #1c1c22;
 
     --text-primary: #ffffff;
-    --text-secondary: #a1a1aa;
+    --text-secondary: #b3b3b3;
     --text-accent: #f4f4f5;
-    --text-muted: #52525b;
+    --text-muted: #737373;
 
-    --accent-primary: #ff334b;
-    --accent-secondary: #e11d48;
+    --accent-primary: #e50914;
+    --accent-secondary: #b20710;
     --accent-tertiary: #f97316;
-    --accent-crimson: #ff334b;
-    --accent-scarlet: #f43f5e;
+    --accent-crimson: #e50914;
+    --accent-scarlet: #f40612;
     --accent-rose: #fb7185;
     --accent-cyan: #38bdf8;
     --accent-emerald: #10b981;
     --accent-amber: #f59e0b;
-    --accent-glow: rgba(255, 51, 75, 0.35);
+    --accent-glow: rgba(229, 9, 20, 0.35);
 
-    --gradient-main: linear-gradient(135deg, #ffffff 0%, #ff4d61 55%, #e11d48 100%);
-    --gradient-crimson: linear-gradient(135deg, #ff334b 0%, #be123c 100%);
-    --gradient-neon: linear-gradient(135deg, #ff334b 0%, #f97316 100%);
-    --gradient-sunset: linear-gradient(135deg, #ff334b 0%, #f59e0b 100%);
+    --gradient-main: linear-gradient(135deg, #ffffff 0%, #ff4754 45%, #e50914 100%);
+    --gradient-crimson: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+    --gradient-neon: linear-gradient(135deg, #e50914 0%, #f97316 100%);
+    --gradient-sunset: linear-gradient(135deg, #e50914 0%, #f59e0b 100%);
     --gradient-emerald: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
 
-    --gradient-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
-    --gradient-glass-hover: linear-gradient(180deg, rgba(255, 51, 75, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-    --gradient-dark: linear-gradient(180deg, #030305 0%, #07070a 100%);
-    --gradient-radial-glow: radial-gradient(circle at center, rgba(225, 29, 72, 0.12) 0%, transparent 65%);
+    --gradient-glass: linear-gradient(180deg, rgba(12, 12, 16, 0.92) 0%, rgba(7, 7, 10, 0.96) 100%);
+    --gradient-glass-hover: linear-gradient(180deg, rgba(229, 9, 20, 0.07) 0%, rgba(10, 10, 14, 0.98) 100%);
+    --gradient-dark: linear-gradient(180deg, #08080a 0%, #101014 100%);
+    --gradient-radial-glow: radial-gradient(circle at center, rgba(229, 9, 20, 0.14) 0%, transparent 65%);
 
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
@@ -59,8 +59,8 @@
     --shadow-glow-cyan: 0 0 30px rgba(255, 51, 75, 0.25);
 
     --border-light: rgba(255, 255, 255, 0.08);
-    --border-medium: rgba(255, 51, 75, 0.18);
-    --border-accent: rgba(255, 51, 75, 0.35);
+    --border-medium: rgba(229, 9, 20, 0.28);
+    --border-accent: rgba(229, 9, 20, 0.48);
 
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);

@@ -8,6 +8,8 @@ import CustomCursor from './components/CustomCursor';
 import NeuralLoader from './components/NeuralLoader';
 import LenisProvider from './components/LenisProvider';
 import NeuralAIChatbot from './components/NeuralAIChatbot';
+import FilmGrain from './components/FilmGrain';
+import RouteWipe from './components/RouteWipe';
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -53,6 +55,8 @@ function App() {
   return (
     <Router>
       <LenisProvider>
+        <FilmGrain />
+        <RouteWipe />
         <NeuralLoader />
         <AnimatedRoutes />
         <CustomCursor />

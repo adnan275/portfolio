@@ -1,13 +1,23 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import ParticleBackground3D from '../components/ParticleBackground3D';
 import TypingAnimation from '../components/TypingAnimation';
 import Magnetic from '../components/Magnetic';
+import ScrambleText from '../components/ScrambleText';
 import { useLenis } from '../components/LenisProvider';
 import '../styles/Hero.css';
 
 const Hero = () => {
     const lenisRef = useLenis();
+    const heroRef = useRef(null);
+
+    const { scrollYProgress } = useScroll({
+        target: heroRef,
+        offset: ['start start', 'end start'],
+    });
+    const contentY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+    const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+    const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
 
     const scrollToSection = (sectionId) => {
         const element = document.getElementById(sectionId)
@@ -25,7 +35,7 @@ const Hero = () => {
     };
 
     return (
-        <section id="hero" className="hero-section">
+        <section id="hero" className="hero-section" ref={heroRef}>
             <div className="hero-background">
                 <ParticleBackground3D particleCount={600} />
 
@@ -82,7 +92,10 @@ const Hero = () => {
                 />
             </div>
 
-            <div className="container hero-content">
+            <motion.div
+                className="container hero-content"
+                style={{ y: contentY, opacity: contentOpacity, scale: contentScale }}
+            >
                 <motion.div
                     className="badge-wrapper"
                     initial={{ opacity: 0, y: -20 }}
@@ -91,7 +104,7 @@ const Hero = () => {
                 >
                     <span className="availability-badge">
                         <span className="pulse-dot"></span>
-                        Available for opportunities
+                        <ScrambleText text="Available for opportunities" />
                     </span>
                 </motion.div>
 
@@ -117,8 +130,7 @@ const Hero = () => {
                                 'an AI/ML Engineer',
                                 'a Full-Stack Developer',
                                 'a System Designer',
-                                'an Algorithmic Problem Solver',
-                                'a UI/UX Designer'
+                                'an Algorithmic Problem Solver'
                             ]}
                         />
                     </h2>
@@ -191,7 +203,7 @@ const Hero = () => {
                         </a>
                     </Magnetic>
                 </motion.div>
-            </div>
+            </motion.div>
 
             <motion.div
                 className="scroll-indicator"

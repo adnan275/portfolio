@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import ProjectCaseStudy from './ProjectCaseStudy';
+import ScrambleText from './ScrambleText';
 import '../styles/NeuralGraph.css';
 
 const initialNodes = [
@@ -877,7 +878,7 @@ const NeuralGraph = () => {
                 >
                     <span className="neural-meta-pill">
                         <span className="pill-pulse-dot"></span>
-                        Curated Systems
+                        <ScrambleText text="Curated Systems" />
                     </span>
                     <h2 className="heading-lg">System Architecture & Projects</h2>
                     <p className="neural-subtitle">

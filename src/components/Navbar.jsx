@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLenis } from './LenisProvider';
+import RollText from './RollText';
 import '../styles/Navbar.css';
 
 const Navbar = () => {
@@ -113,7 +114,7 @@ const Navbar = () => {
                                 className={`nav-link ${location.pathname === link.href ? 'active' : ''}`}
                                 onClick={() => setMobileMenuOpen(false)}
                             >
-                                {link.name}
+                                <RollText>{link.name}</RollText>
                                 <span className="nav-link-underline"></span>
                             </Link>
                         ) : (
@@ -133,7 +134,7 @@ const Navbar = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.1 * index, duration: 0.4 }}
                             >
-                                {link.name}
+                                <RollText>{link.name}</RollText>
                                 <span className="nav-link-underline"></span>
                             </motion.a>
                         )

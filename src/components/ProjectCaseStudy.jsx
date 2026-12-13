@@ -1,13 +1,28 @@
-import React, { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import { IoClose, IoOpenOutline, IoCodeSlashOutline, IoBulbOutline, IoRocketOutline, IoLogoGithub } from 'react-icons/io5';
 import { useLenis } from './LenisProvider';
 import '../styles/ProjectCaseStudy.css';
 
 const ProjectCaseStudy = ({ project, isOpen, onClose }) => {
     const lenisRef = useLenis();
+    const modalRef = useRef(null);
+    const scrollProgress = useMotionValue(0);
+    const scaleX = useSpring(scrollProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
     const [rotateX, setRotateX] = React.useState(0);
     const [rotateY, setRotateY] = React.useState(0);
+
+    const handleModalScroll = (e) => {
+        const el = e.currentTarget;
+        const maxScroll = el.scrollHeight - el.clientHeight;
+        scrollProgress.set(maxScroll > 0 ? el.scrollTop / maxScroll : 0);
+    };
+
+    useEffect(() => {
+        if (!isOpen) {
+            scrollProgress.set(0);
+        }
+    }, [isOpen, scrollProgress]);
 
     const handleMouseMove = (e) => {
         const card = e.currentTarget;
@@ -60,6 +75,7 @@ const ProjectCaseStudy = ({ project, isOpen, onClose }) => {
                     onClick={onClose}
                 >
                     <motion.div
+                        ref={modalRef}
                         className="case-study-modal glass-panel"
                         data-lenis-prevent
                         initial={{ y: 50, opacity: 0, scale: 0.95 }}
@@ -68,7 +84,9 @@ const ProjectCaseStudy = ({ project, isOpen, onClose }) => {
                         transition={{ type: "spring", damping: 25, stiffness: 300 }}
                         onClick={(e) => e.stopPropagation()}
                         onWheel={(e) => e.stopPropagation()}
+                        onScroll={handleModalScroll}
                     >
+                        <motion.div className="case-study-progress-bar" style={{ scaleX }} />
                         <button className="close-btn" onClick={onClose} aria-label="Close">
                             <IoClose size={24} />
                         </button>

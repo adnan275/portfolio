@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ScrambleText from './ScrambleText';
 import '../styles/NeuralGraph.css';
 import '../styles/Skills.css';
 
@@ -607,7 +608,7 @@ const Skills = () => {
                 >
                     <span className="neural-meta-pill">
                         <span className="pill-pulse-dot"></span>
-                        Architectural Constellation
+                        <ScrambleText text="Architectural Constellation" />
                     </span>
                     <h2 className="heading-lg">The Secret Sauce</h2>
                     <p className="neural-subtitle">

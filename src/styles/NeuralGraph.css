@@ -58,18 +58,27 @@
     animation: pulse-glow 2s infinite alternate;
 }
 
-.graph-container {
+.graph-container,
+.graph-container.glass-panel {
     position: relative;
     width: 100%;
     max-width: 1150px;
     height: 660px;
     margin: 0 auto;
-    border-radius: 24px;
+    border-radius: 20px;
     padding: 0;
-    background: #050508;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(255, 51, 75, 0.03);
+    background: #040406;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
     overflow: hidden;
+    transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.graph-container:hover,
+.graph-container.glass-panel:hover {
+    background: radial-gradient(circle at 50% 50%, rgba(229, 9, 20, 0.07) 0%, #060405 72%);
+    border-color: rgba(229, 9, 20, 0.35);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(229, 9, 20, 0.12), inset 0 0 48px rgba(229, 9, 20, 0.06);
 }
 
 .graph-system-meta {

@@ -79,6 +79,10 @@
     opacity: 1;
 }
 
+.project-card:hover .project-img.loaded {
+    transform: scale(1.04);
+}
+
 /* Skeleton shimmer for images loading */
 .img-skeleton {
     position: absolute;

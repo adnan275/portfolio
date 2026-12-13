@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { IoCallOutline, IoMailOutline, IoCheckmarkCircleOutline, IoCloseCircleOutline, IoSendOutline } from 'react-icons/io5';
 import '../styles/Contact.css';
 
 const Contact = () => {
@@ -130,7 +131,8 @@ const Contact = () => {
                     </div>
 
                     <button type="submit" className="submit-btn" disabled={status === 'loading'}>
-                        {status === 'loading' ? 'Sending...' : 'Send Message'}
+                        <span>{status === 'loading' ? 'Sending...' : 'Send Message'}</span>
+                        <IoSendOutline size={16} />
                     </button>
 
                     {status === 'success' && (
@@ -139,7 +141,7 @@ const Contact = () => {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                         >
-                            <span style={{ marginRight: '8px' }}>✅</span>
+                            <IoCheckmarkCircleOutline size={18} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                             Thanks for reaching out! I’ll get back to you soon.
                         </motion.div>
                     )}
@@ -150,7 +152,7 @@ const Contact = () => {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                         >
-                            <span style={{ marginRight: '8px' }}>❌</span>
+                            <IoCloseCircleOutline size={18} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                             Oops! Something went wrong. Please check your Web3Forms configuration or try again later.
                         </motion.div>
                     )}
@@ -158,7 +160,9 @@ const Contact = () => {
 
                 <div className="contact-info-side">
                     <a href="tel:+917652092174" className="contact-card">
-                        <div className="contact-icon">📞</div>
+                        <div className="contact-icon">
+                            <IoCallOutline size={20} />
+                        </div>
                         <div className="contact-info">
                             <span className="contact-label">Phone</span>
                             <span className="contact-value">765-209-2174</span>
@@ -166,7 +170,9 @@ const Contact = () => {
                     </a>
 
                     <a href="mailto:adnan.rizvi2004@gmail.com" className="contact-card">
-                        <div className="contact-icon">📧</div>
+                        <div className="contact-icon">
+                            <IoMailOutline size={20} />
+                        </div>
                         <div className="contact-info">
                             <span className="contact-label">Email</span>
                             <span className="contact-value">adnan.rizvi2004@gmail.com</span>

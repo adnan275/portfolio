@@ -35,6 +35,19 @@
     /* Firefox */
 }
 
+.case-study-progress-bar {
+    position: sticky;
+    top: calc(-1 * var(--spacing-lg));
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff334b 0%, #f97316 100%);
+    transform-origin: 0%;
+    z-index: 20;
+    margin: calc(-1 * var(--spacing-lg)) calc(-1 * var(--spacing-lg)) var(--spacing-md) calc(-1 * var(--spacing-lg));
+    box-shadow: 0 0 10px rgba(255, 51, 75, 0.5);
+}
+
 .close-btn {
     position: absolute;
     top: 20px;
