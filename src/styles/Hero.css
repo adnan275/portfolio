@@ -18,7 +18,7 @@
     height: 100%;
     z-index: var(--z-background);
     overflow: hidden;
-    background: var(--bg-primary);
+    background: #000000;
     transform-style: preserve-3d;
 }
 
