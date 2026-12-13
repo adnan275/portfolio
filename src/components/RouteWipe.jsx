@@ -17,7 +17,7 @@ const RouteWipe = () => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const startTimer = setTimeout(() => setIsWiping(true), 0);
-        const endTimer = setTimeout(() => setIsWiping(false), 640);
+        const endTimer = setTimeout(() => setIsWiping(false), 500);
         return () => {
             clearTimeout(startTimer);
             clearTimeout(endTimer);
@@ -38,9 +38,9 @@ const RouteWipe = () => {
                                 originY: [1, 1, 0, 0],
                             }}
                             transition={{
-                                duration: 0.62,
+                                duration: 0.48,
                                 times: [0, 0.42, 0.52, 1],
-                                delay: idx * 0.035,
+                                delay: idx * 0.025,
                                 ease: [0.65, 0, 0.35, 1],
                             }}
                         />

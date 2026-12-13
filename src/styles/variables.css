@@ -82,7 +82,7 @@
 /* trigger deploy */
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 80px;
     overflow-x: hidden;
     width: 100%;
