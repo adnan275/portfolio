@@ -911,7 +911,7 @@ export default function NeuralAIChatbot() {
                                         <span className="version-tag">v3.0</span>
                                     </div>
                                     <p className="subtitle">
-                                        <span className="live-dot">●</span> ONLINE | AI Agent Active
+                                        ONLINE | AI Agent Active
                                     </p>
                                 </div>
                             </div>
