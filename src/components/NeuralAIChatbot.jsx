@@ -26,7 +26,7 @@ const KNOWLEDGE_BASE = {
         ],
         response: "**Adnan Rizvi** is a **Software Engineer & AI Systems Developer** with **2+ Years** of hands-on experience architecting autonomous AI agents, privacy-centric RAG engines, 3D web interfaces, and high-throughput backends.\n\n" +
             "• **Academic Rigor**: Pursuing B.Tech in Computer Science & AI at **Newton School of Technology (NST)**.\n" +
-            "• **Quantitative Finance**: Achieved **Gold Level in WorldQuant Challenge®** (WorldQuant BRAIN), engineering high-performance predictive trading Alphas.\n" +
+            "• **Quantitative Finance**: **Research Consultant at WorldQuant** (qualified after achieving **10,000+ point Gold Level** in WorldQuant Challenge®), engineering systematic predictive trading Alphas.\n" +
             "• **Algorithmic Mastery**: Solved **400+ DSA problems** across LeetCode, mastering runtime efficiency, dynamic programming, and clean OOP/SOLID patterns.\n" +
             "• **Flagship Inventions**: Built **HarmoniX (Multimodal Music Emotion AI)**, **Sentinel (Local AI File Agent)**, **TensoraX (Verilog Systolic Array Accelerator)**, and **NeuraX (Vector DB & RAG)**.\n" +
             "• **End-to-End Stack**: From low-level silicon logic (**Verilog HDL, RISC-V**) and **AWS Cloud Networks (VPC, Route 53)** to modern **React 19, PyTorch, and LangChain**.\n\n" +
@@ -369,19 +369,15 @@ const KNOWLEDGE_BASE = {
             'worldquant', 'world quant', 'brain', 'worldquant brain', 'alpha', 'alphas', 
             'quant', 'quantitative finance', 'worldquant challenge', 'gold level', 
             'silver level', 'bronze level', 'nitish maini', 'sharpe ratio', 'turnover',
-            'algorithmic trading', 'trading algorithm', 'quantitative'
+            'algorithmic trading', 'trading algorithm', 'quantitative', 'research consultant', 'consultant'
         ],
-        response: "🏆 **WorldQuant Challenge® — Gold Level Achievement**\n\n" +
-            "Adnan reached **Gold Level** in the global **WorldQuant Challenge®** organized by **WorldQuant BRAIN** (Authorized & presented by Nitish Maini, Chief Strategy Officer of WorldQuant):\n\n" +
-            "• **Quantitative Alpha Engineering**: Formulated predictive mathematical trading formulas (Alphas) using time-series operators (`ts_rank`, `ts_regression`, `ts_corr`) and cross-sectional operators (`group_neutralize`).\n" +
-            "• **Institutional Standards**: Backtested across 5+ years of historical market data meeting strict institutional risk thresholds—high Sharpe Ratio, low turnover (<70%), and non-correlation (<0.7).\n" +
-            "• **Progressive Milestones**: Consecutively cleared **Bronze Level, Silver Level, and Gold Level** credentials.\n\n" +
-            "🔗 Direct Certificate Credentials:\n" +
-            "• [View Gold Certificate](/certificates/worldquant-challenge-gold.pdf)\n" +
-            "• [View Silver Certificate](/certificates/worldquant-challenge-silver.pdf)\n" +
-            "• [View Bronze Certificate](/certificates/worldquant-challenge-bronze.pdf)\n\n" +
-            "Or view all credentials on the [Certifications Page](/certifications)!",
-        chips: ['📜 All Certifications', '🔬 From-Scratch ML', '🚀 Flagship Projects', '💼 Why Hire Adnan?']
+        response: "🏆 **WorldQuant — Research Consultant & Gold Level**\n\n" +
+            "Adnan is a **Research Consultant at WorldQuant** (Dec 2026 – Present), having qualified by surpassing the **10,000+ point Gold Level** milestone in the global **WorldQuant Challenge®**:\n\n" +
+            "• **Quantitative Alpha Engineering**: Formulates and backtests systematic predictive trading Alphas across **5+ years** of global equity simulation data using time-series (`ts_rank`, `ts_regression`, `ts_corr`) and sector-neutralization operators (`group_neutralize`).\n" +
+            "• **Institutional Standards**: Maintains low turnover (`<70%`) and low portfolio correlation (`<0.7`) across strict out-of-sample risk benchmarks.\n" +
+            "• **Progressive Milestones**: Consecutively cleared **Bronze, Silver, and Gold Level** credentials.\n\n" +
+            "🔗 View his [Experience Page](/experience) or inspect the [Gold Certificate](/certificates/worldquant-challenge-gold.pdf) & [Certifications Page](/certifications)!",
+        chips: ['💼 Work Experience', '📜 All Certifications', '🔬 From-Scratch ML', '🚀 Flagship Projects']
     },
     certifications: {
         keywords: [
@@ -416,14 +412,15 @@ const KNOWLEDGE_BASE = {
     experience: {
         keywords: [
             'experience', 'work', 'job', 'role', 'company', 'career', 'history', 
-            'internship', 'years', 'total experience', 'kitna experience hai', 'work exp'
+            'internship', 'years', 'total experience', 'kitna experience hai', 'work exp',
+            'research consultant', 'consultant'
         ],
-        response: "Adnan's **Software & AI Engineering Background**:\n\n" +
-            "• **2+ Years Experience**: Designing and deploying production-grade AI agents, RAG engines, 3D interactive web applications, and scalable APIs.\n" +
-            "• **10+ Delivered Systems**: Highlights include Sentinel (Local AI Agent), NeuraX (Vector DB), EV Charging Agent (LangGraph), and Zync Video Platform (15,000+ sessions).\n" +
-            "• **Core Strengths**: Fast shipping velocity, low-latency architecture, clean maintainable code, and deep hardware-to-application understanding.\n\n" +
-            "🔗 View the detailed career timeline in the [Experience Section](#experience).",
-        chips: ['🚀 Flagship Projects', '💼 Why Hire Adnan?', '✉️ Contact Details']
+        response: "Adnan's **Work Experience & Engineering Background**:\n\n" +
+            "• **Research Consultant — WorldQuant** *(Dec 2026 – Present)*: Backtests systematic predictive trading Alphas across **5+ years** of global equity simulation data, maintaining `<70%` turnover and `<0.7` portfolio correlation after clearing the **10,000+ point Gold Level** milestone.\n" +
+            "• **Full-Stack Developer (Freelance) — Presento Treasure** *(Oct 2025)*: Engineered an e-commerce platform with concurrent Prisma/Express APIs (**40% lower checkout latency**), **sub-80ms** MySQL search across 10,000+ items, and JWT/RBAC security.\n" +
+            "• **2+ Years Building**: 10+ delivered AI, RAG, full-stack, and silicon architecture systems.\n\n" +
+            "🔗 Explore the full timeline on the [Experience Page](/experience).",
+        chips: ['🏆 WorldQuant Gold', '🚀 Flagship Projects', '💼 Why Hire Adnan?', '✉️ Contact Details']
     },
     location: {
         keywords: [

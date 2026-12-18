@@ -7,7 +7,7 @@ const experiences = [
         role: 'Research Consultant',
         company: 'WorldQuant',
         period: 'Dec 2026 – Present',
-        type: 'Contract',
+        type: null,
         live: 'https://platform.worldquantbrain.com/',
         liveLabel: 'WorldQuant ↗',
         credential: '/certificates/worldquant-challenge-gold.pdf',
@@ -66,7 +66,7 @@ const Experience = () => {
                                 <div>
                                     <div className="exp-role-row">
                                         <h3 className="exp-role">{exp.role}</h3>
-                                        <span className="exp-badge">{exp.type}</span>
+                                        {exp.type && <span className="exp-badge">{exp.type}</span>}
                                     </div>
                                     <h4 className="exp-company">{exp.company}</h4>
                                 </div>
