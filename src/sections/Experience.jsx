@@ -13,9 +13,9 @@ const experiences = [
         credential: '/certificates/worldquant-challenge-gold.pdf',
         techStack: ['Quantitative Finance', 'Python API', 'Statistical Modeling', 'Alpha Research', 'Time-Series Analysis', 'Backtesting'],
         highlights: [
-            'Engineered and backtested systematic predictive trading Alphas across global equity datasets on the WorldQuant simulation platform.',
-            'Applied statistical modeling, time-series analysis, and risk-neutralization techniques to optimize Sharpe ratio, turnover, and drawdown.',
-            'Qualified for the Research Consultant program after achieving Gold Level in the WorldQuant Challenge, meeting strict out-of-sample and low-correlation benchmarks.'
+            'Engineered and backtested systematic predictive trading Alphas across 5+ years of global equity simulation data on the WorldQuant platform.',
+            'Applied statistical modeling and sector neutralization to maintain low turnover (<70%) and low portfolio correlation (<0.7) across out-of-sample tests.',
+            'Qualified as a Research Consultant after surpassing the 10,000+ point Gold Level milestone in the WorldQuant Challenge across Bronze, Silver, and Gold tiers.'
         ]
     },
     {
