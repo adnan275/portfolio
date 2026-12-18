@@ -101,7 +101,7 @@ const Navbar = () => {
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.2, duration: 0.6 }}
                     >
-                        <span className="logo-text">Portfolio</span>
+                        <span className="logo-text">Adnan</span>
                         <span className="dot">.</span>
                     </motion.div>
                 </Link>

@@ -329,3 +329,81 @@ button:hover .roll-char-bottom,
         animation: none;
     }
 }
+
+/* Top Scroll Progress Line */
+.top-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #e50914 0%, #ff4754 100%);
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.65);
+    transform-origin: 0%;
+    z-index: 9998;
+    pointer-events: none;
+}
+
+/* Custom Dark Red Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e50914;
+}
+
+/* Mouse-follow Radial Spotlight on Cards */
+.experience-card,
+.dashboard-card,
+.cert-preview-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.experience-card::after,
+.dashboard-card::after,
+.cert-preview-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(229, 9, 20, 0.12),
+        transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.experience-card:hover::after,
+.dashboard-card:hover::after,
+.cert-preview-card:hover::after {
+    opacity: 1;
+}
+
+.experience-card > *,
+.dashboard-card > *,
+.cert-preview-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .top-scroll-progress {
+        display: none;
+    }
+}
