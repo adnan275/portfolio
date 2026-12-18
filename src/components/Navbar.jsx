@@ -60,6 +60,7 @@ const Navbar = () => {
     const navLinks = [
         { name: 'Home', href: '/', type: 'route' },
         { name: 'Projects', href: '/projects', type: 'route' },
+        { name: 'Experience', href: '/experience', type: 'route' },
         { name: 'Certifications', href: '/certifications', type: 'route' },
         { name: 'Contact', href: '#contact', type: 'hash' },
     ];

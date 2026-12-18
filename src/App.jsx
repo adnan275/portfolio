@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AnimatePresence, motion } from 'framer-motion';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
+import ExperiencePage from './pages/ExperiencePage';
 import CertificationsPage from './pages/CertificationsPage';
 import CustomCursor from './components/CustomCursor';
 import NeuralLoader from './components/NeuralLoader';
@@ -36,6 +37,14 @@ function AnimatedRoutes() {
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
               <ProjectsPage />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/experience"
+          element={
+            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
+              <ExperiencePage />
             </motion.div>
           }
         />

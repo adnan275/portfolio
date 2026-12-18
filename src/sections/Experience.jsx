@@ -4,12 +4,28 @@ import '../styles/Experience.css';
 
 const experiences = [
     {
+        role: 'Research Consultant',
+        company: 'WorldQuant',
+        period: 'Dec 2026 – Present',
+        type: 'Contract',
+        live: 'https://platform.worldquantbrain.com/',
+        liveLabel: 'WorldQuant ↗',
+        credential: '/certificates/worldquant-challenge-gold.pdf',
+        techStack: ['Quantitative Finance', 'Python API', 'Statistical Modeling', 'Alpha Research', 'Time-Series Analysis', 'Backtesting'],
+        highlights: [
+            'Engineered and backtested systematic predictive trading Alphas across global equity datasets on the WorldQuant simulation platform.',
+            'Applied statistical modeling, time-series analysis, and risk-neutralization techniques to optimize Sharpe ratio, turnover, and drawdown.',
+            'Qualified for the Research Consultant program after achieving Gold Level in the WorldQuant Challenge, meeting strict out-of-sample and low-correlation benchmarks.'
+        ]
+    },
+    {
         role: 'Full-Stack Developer (Freelance)',
         company: 'Presento Treasure',
         period: 'Oct 2025',
         type: 'Freelance Project',
         github: 'https://github.com/adnan275/fullstack_presento',
         live: 'https://fullstack-presento-swaj.vercel.app/',
+        liveLabel: 'Live Demo ↗',
         techStack: ['React', 'JavaScript', 'Node.js', 'Express', 'Prisma', 'MySQL (Aiven)', 'JWT', 'Cloudinary', 'Nodemailer', 'Vercel'],
         highlights: [
             'Engineered a full-stack e-commerce platform handling order placement, catalog browsing, and cart management.',
@@ -32,19 +48,19 @@ const Experience = () => {
                 >
                     <h2 className="heading-lg">Work Experience</h2>
                     <p className="experience-subtitle">
-                        Hands-on client engineering & full-stack development
+                        Quantitative research, client engineering &amp; full-stack development
                     </p>
                 </motion.div>
 
                 <div className="experience-list">
                     {experiences.map((exp, index) => (
                         <motion.div
-                            key={index}
+                            key={exp.company}
                             className="experience-card glass-panel"
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: index * 0.15 }}
+                            transition={{ duration: 0.6, delay: index * 0.12 }}
                         >
                             <div className="exp-card-header">
                                 <div>
@@ -57,12 +73,21 @@ const Experience = () => {
                                 <div className="exp-meta">
                                     <span className="exp-period">{exp.period}</span>
                                     <div className="exp-links">
-                                        <a href={exp.github} target="_blank" rel="noopener noreferrer" className="exp-link">
-                                            GitHub ↗
-                                        </a>
-                                        <a href={exp.live} target="_blank" rel="noopener noreferrer" className="exp-link live">
-                                            Live Demo ↗
-                                        </a>
+                                        {exp.github && (
+                                            <a href={exp.github} target="_blank" rel="noopener noreferrer" className="exp-link">
+                                                GitHub ↗
+                                            </a>
+                                        )}
+                                        {exp.credential && (
+                                            <a href={exp.credential} target="_blank" rel="noopener noreferrer" className="exp-link">
+                                                Gold Credential ↗
+                                            </a>
+                                        )}
+                                        {exp.live && (
+                                            <a href={exp.live} target="_blank" rel="noopener noreferrer" className="exp-link live">
+                                                {exp.liveLabel || 'Live Demo ↗'}
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
                             </div>
