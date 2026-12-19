@@ -75,23 +75,23 @@ const ParticleBackground3D = () => {
             };
         };
 
-        const evalBezierPoint = (x1, y1, x2, y2, t) => {
-            const cpX = (x1 + x2) / 2;
+        const evalBezierPoint = (x1, y1, cp1x, cp1y, cp2x, cp2y, x2, y2, t) => {
             const mt = 1 - t;
-            const x = mt * mt * mt * x1 + 3 * mt * mt * t * cpX + 3 * mt * t * t * cpX + t * t * t * x2;
-            const y = mt * mt * mt * y1 + 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t * y2;
+            const x = mt * mt * mt * x1 + 3 * mt * mt * t * cp1x + 3 * mt * t * t * cp2x + t * t * t * x2;
+            const y = mt * mt * mt * y1 + 3 * mt * mt * t * cp1y + 3 * mt * t * t * cp2y + t * t * t * y2;
             return { x, y };
         };
 
         const createPhotons = (layers, wingPairs) => {
             const photons = [];
-            const baseSpeed = 0.0020;
+            const baseSpeed = 0.0025;
 
             wingPairs.forEach(([aIdx, bIdx], pairOrder) => {
                 const layerA = layers[aIdx];
                 const layerB = layers[bIdx];
                 const isLeftWing = aIdx === 0;
                 const stageOffset = isLeftWing ? 0 : 0.45;
+                const cpX = (layerA.x + layerB.x) / 2;
 
                 layerA.nodes.forEach((nA, idxA) => {
                     layerB.nodes.forEach((nB, idxB) => {
@@ -101,15 +101,56 @@ const ParticleBackground3D = () => {
                         photons.push({
                             x1: layerA.x,
                             y1: nA.y,
+                            cp1x: cpX,
+                            cp1y: nA.y,
+                            cp2x: cpX,
+                            cp2y: nB.y,
                             x2: layerB.x,
                             y2: nB.y,
                             progress: phase,
                             speed: baseSpeed,
-                            color: isLeftWing ? layerA.color : layerB.color
+                            color: isLeftWing ? layerA.color : layerB.color,
+                            isBridge: false
                         });
                     });
                 });
             });
+
+            // Bridge photons traveling along distinct high, low, and diagonal arched routes
+            if (w >= 480) {
+                const h1 = layers[1];
+                const h2 = layers[2];
+                const cp1X = h1.x + (h2.x - h1.x) * 0.36;
+                const cp2X = h1.x + (h2.x - h1.x) * 0.64;
+
+                let routeIdx = 0;
+                h1.nodes.forEach((nA, idxA) => {
+                    h2.nodes.forEach((nB, idxB) => {
+                        if (Math.abs(idxA - idxB) > 2) return;
+                        if ((idxA + idxB) % 2 !== 0 && idxA !== idxB) return;
+
+                        const archOffset = idxA === idxB
+                            ? (idxA < h1.nodes.length / 2 ? -64 : 64)
+                            : (idxA - idxB) * 26;
+
+                        photons.push({
+                            x1: h1.x,
+                            y1: nA.y,
+                            cp1x: cp1X,
+                            cp1y: nA.y + archOffset,
+                            cp2x: cp2X,
+                            cp2y: nB.y - archOffset * 0.6,
+                            x2: h2.x,
+                            y2: nB.y,
+                            progress: (routeIdx * 0.13) % 1,
+                            speed: baseSpeed * 0.26,
+                            color: idxA < 2 ? '#f97316' : '#e50914',
+                            isBridge: true
+                        });
+                        routeIdx++;
+                    });
+                });
+            }
 
             return photons;
         };
@@ -244,15 +285,29 @@ const ParticleBackground3D = () => {
                 p.progress += p.speed;
                 if (p.progress >= 1) p.progress -= 1;
 
-                const { x, y } = evalBezierPoint(p.x1, p.y1, p.x2, p.y2, p.progress);
+                let alpha = 1;
+                if (p.isBridge) {
+                    if (p.progress > 0.36 && p.progress < 0.64) return;
+                    if (p.progress <= 0.36) {
+                        alpha = Math.max(0, 1 - Math.max(0, (p.progress - 0.14) / 0.22));
+                    } else {
+                        alpha = Math.min(1, Math.max(0, (p.progress - 0.64) / 0.22));
+                    }
+                    alpha *= 0.85;
+                    if (alpha <= 0.02) return;
+                }
 
+                const { x, y } = evalBezierPoint(p.x1, p.y1, p.cp1x, p.cp1y, p.cp2x, p.cp2y, p.x2, p.y2, p.progress);
+
+                ctx.save();
+                ctx.globalAlpha = alpha;
                 ctx.beginPath();
                 ctx.arc(x, y, isSmallMobile ? 1.8 : (isMobile ? 2.3 : 2.8), 0, Math.PI * 2);
                 ctx.fillStyle = '#ffffff';
                 ctx.shadowColor = p.color;
                 ctx.shadowBlur = isMobile ? 5 : 11;
                 ctx.fill();
-                ctx.shadowBlur = 0;
+                ctx.restore();
             });
 
             // 3. Layer headers and luminous concentric nodes
