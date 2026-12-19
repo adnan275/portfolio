@@ -460,8 +460,8 @@
     }
 
     .hero-description {
-        font-size: 1rem;
-        padding: 0 1rem;
+        font-size: 0.95rem;
+        padding: 0 2.5rem;
     }
 
     .hero-actions {
@@ -476,9 +476,9 @@
     }
 
     .availability-badge {
-        font-size: 0.85rem;
-        padding: 10px 20px;
-        max-width: 90%;
+        font-size: 0.78rem;
+        padding: 0.48rem 1rem;
+        white-space: nowrap;
     }
 
     .floating-shape {

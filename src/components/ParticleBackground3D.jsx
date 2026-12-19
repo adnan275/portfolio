@@ -40,18 +40,18 @@ const ParticleBackground3D = () => {
             const isSmallMobile = w < 480;
 
             if (isMobile) {
-                const outerR = isSmallMobile ? 3.8 : 4.6;
-                const innerR = isSmallMobile ? 3.4 : 4.2;
+                const outerR = isSmallMobile ? 3.4 : 4.2;
+                const innerR = isSmallMobile ? 3.0 : 3.8;
                 const y5 = makeYPositions(4, 0.36, 0.80);
                 const y4 = makeYPositions(3, 0.42, 0.74);
-                const mobLeftX = Math.max(26, w * 0.07);
-                const mobRightX = Math.min(w - 26, w * 0.93);
+                const mobLeftX = Math.max(24, w * 0.07);
+                const mobRightX = Math.min(w - 24, w * 0.93);
 
                 return {
                     layers: [
                         { name: isSmallMobile ? 'INPUT' : 'INPUT LAYER', color: '#ff334b', rgb: '255, 51, 75', x: mobLeftX, nodes: y5.map((py) => ({ y: h * py, radius: outerR })) },
-                        { name: 'HIDDEN 1', color: '#f97316', rgb: '249, 115, 22', x: w * 0.24, nodes: y4.map((py) => ({ y: h * py, radius: innerR })) },
-                        { name: 'HIDDEN 2', color: '#e11d48', rgb: '225, 29, 72', x: w * 0.76, nodes: y4.map((py) => ({ y: h * py, radius: innerR })) },
+                        { name: 'HIDDEN 1', color: '#f97316', rgb: '249, 115, 22', x: w * 0.25, nodes: y4.map((py) => ({ y: h * py, radius: innerR })) },
+                        { name: 'HIDDEN 2', color: '#e11d48', rgb: '225, 29, 72', x: w * 0.75, nodes: y4.map((py) => ({ y: h * py, radius: innerR })) },
                         { name: isSmallMobile ? 'OUTPUT' : 'OUTPUT LAYER', color: '#10b981', rgb: '16, 185, 129', x: mobRightX, nodes: y5.map((py) => ({ y: h * py, radius: outerR })) }
                     ],
                     wingPairs: [[0, 1], [2, 3]]
@@ -180,7 +180,7 @@ const ParticleBackground3D = () => {
                             ctx.shadowBlur = 10;
                         } else {
                             const grad = ctx.createLinearGradient(layerA.x, nodeA.y, layerB.x, nodeB.y);
-                            const alpha = isMobile ? 0.24 : 0.34;
+                            const alpha = isMobile ? 0.18 : 0.34;
                             grad.addColorStop(0, `rgba(${layerA.rgb}, ${alpha})`);
                             grad.addColorStop(1, `rgba(${layerB.rgb}, ${alpha})`);
                             ctx.strokeStyle = grad;
@@ -257,8 +257,8 @@ const ParticleBackground3D = () => {
 
             // 3. Layer headers and luminous concentric nodes
             layers.forEach((layer, layerIdx) => {
-                const headerY = isSmallMobile ? height * 0.22 : (isMobile ? height * 0.24 : height * 0.27);
-                const fontSize = isSmallMobile ? '700 9px' : (isMobile ? '700 10.5px' : '700 13px');
+                const headerY = isSmallMobile ? height * 0.285 : (isMobile ? height * 0.28 : height * 0.27);
+                const fontSize = isSmallMobile ? '700 8px' : (isMobile ? '700 10px' : '700 13px');
                 ctx.font = `${fontSize} 'Fira Code', 'JetBrains Mono', monospace`;
                 ctx.fillStyle = layer.color;
 

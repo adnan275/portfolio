@@ -14,9 +14,14 @@ const terminalLogs = [
 const NeuralLoader = ({ onComplete }) => {
     const canvasRef = useRef(null);
     const [progress, setProgress] = useState(0);
+    const progressRef = useRef(0);
     const [activeLogs, setActiveLogs] = useState([terminalLogs[0]]);
     const [isFinished, setIsFinished] = useState(false);
     const [hasExited, setHasExited] = useState(false);
+
+    useEffect(() => {
+        progressRef.current = progress;
+    }, [progress]);
 
     useEffect(() => {
         // ~3.8s immersive HUD boot sequence
@@ -56,55 +61,36 @@ const NeuralLoader = ({ onComplete }) => {
         resize();
         window.addEventListener('resize', resize);
 
-        const palette = ['#ffffff', '#a1a1aa', '#71717a', '#52525b', '#ff334b'];
-        const nodes = Array.from({ length: 55 }, () => ({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: (Math.random() - 0.5) * 1.4,
-            vy: (Math.random() - 0.5) * 1.4,
-            radius: Math.random() * 2.2 + 1,
-            color: palette[Math.floor(Math.random() * palette.length)]
-        }));
+        let smoothProgress = 0;
 
         const render = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width;
+            const h = canvas.height;
+            const gap = 34;
 
-            nodes.forEach((n, i) => {
-                n.x += n.vx;
-                n.y += n.vy;
+            smoothProgress += (progressRef.current - smoothProgress) * 0.12;
+            const sweepX = (smoothProgress / 100) * (w + 160) - 80;
 
-                if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-                if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+            ctx.clearRect(0, 0, w, h);
 
-                ctx.beginPath();
-                ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-                ctx.fillStyle = n.color;
-                ctx.shadowColor = n.color;
-                ctx.shadowBlur = 10;
-                ctx.fill();
-                ctx.shadowBlur = 0;
+            for (let x = gap / 2; x < w; x += gap) {
+                for (let y = gap / 2; y < h; y += gap) {
+                    const dist = Math.abs(x - sweepX);
+                    const waveGlow = Math.max(0, 1 - dist / 180);
+                    const isPassed = x < sweepX;
 
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const n2 = nodes[j];
-                    const dx = n.x - n2.x;
-                    const dy = n.y - n2.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < 145) {
-                        ctx.beginPath();
-                        ctx.moveTo(n.x, n.y);
-                        ctx.lineTo(n2.x, n2.y);
-                        const grad = ctx.createLinearGradient(n.x, n.y, n2.x, n2.y);
-                        grad.addColorStop(0, n.color);
-                        grad.addColorStop(1, n2.color);
-                        ctx.strokeStyle = grad;
-                        ctx.globalAlpha = (1 - dist / 145) * 0.45;
-                        ctx.lineWidth = 0.9;
-                        ctx.stroke();
-                        ctx.globalAlpha = 1;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 1.1 + waveGlow * 1.2, 0, Math.PI * 2);
+                    if (waveGlow > 0.2) {
+                        ctx.fillStyle = `rgba(229, 9, 20, ${0.18 + waveGlow * 0.52})`;
+                    } else if (isPassed) {
+                        ctx.fillStyle = 'rgba(229, 9, 20, 0.16)';
+                    } else {
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
                     }
+                    ctx.fill();
                 }
-            });
+            }
 
             if (isRunning) {
                 animId = requestAnimationFrame(render);

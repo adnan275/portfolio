@@ -9,39 +9,39 @@ const skillNodes = [
     { id: 'adnan', label: 'ADNAN RIZVI', category: 'center', radius: 25, color: '#ffffff' },
 
     // Core 5 Domain Pillars
-    { id: 'ai', label: 'AI & ML Core', category: 'pillar', radius: 17, color: '#ff334b' },
-    { id: 'fullstack', label: 'Full-Stack Systems', category: 'pillar', radius: 17, color: '#38bdf8' },
-    { id: 'comparch', label: 'Computer Architecture', category: 'pillar', radius: 17, color: '#f97316' },
-    { id: 'networking', label: 'Cloud & Networks', category: 'pillar', radius: 17, color: '#fbbf24' },
-    { id: 'tools', label: 'Production & Systems', category: 'pillar', radius: 17, color: '#10b981' },
+    { id: 'ai', label: 'AI & ML Core', shortLabel: 'AI & ML', category: 'pillar', radius: 17, color: '#ff334b' },
+    { id: 'fullstack', label: 'Full-Stack Systems', shortLabel: 'Full-Stack', category: 'pillar', radius: 17, color: '#38bdf8' },
+    { id: 'comparch', label: 'Computer Architecture', shortLabel: 'Comp Arch', category: 'pillar', radius: 17, color: '#f97316' },
+    { id: 'networking', label: 'Cloud & Networks', shortLabel: 'Cloud & Net', category: 'pillar', radius: 17, color: '#fbbf24' },
+    { id: 'tools', label: 'Production & Systems', shortLabel: 'Systems', category: 'pillar', radius: 17, color: '#10b981' },
 
     // --- AI & ML Core Sub-skills (Exact Nodes from Portfolio Architecture) ---
-    { id: 'langgraph', label: 'LangGraph v0.2+', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'MULTI-AGENT', level: 96, desc: 'Stateful cyclic agent workflows, multi-agent teams, persistent checkpoints & human-in-the-loop validation.' },
-    { id: 'groq', label: 'Groq LPU Engine', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'INFERENCE', level: 93, desc: 'Ultra-low latency sub-50ms TTFT acceleration for real-time agent reasoning loops.' },
-    { id: 'streamlit', label: 'Streamlit & Agent UI', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'PROTOTYPE', level: 90, desc: 'Rapid reactive AI dashboard prototypes, multi-agent chat interfaces & telemetry displays.' },
-    { id: 'langchain', label: 'LangChain & Vector DBs', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'RAG & VECTORS', level: 95, desc: 'Semantic retrieval architectures, ChromaDB/Pinecone dense vector search, hybrid ranking & agent memory.' },
-    { id: 'python', label: 'Python & PyTorch', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'PYTHON & AI', level: 96, desc: 'Core Python, async FastAPI microservices, custom autograd backprop, CNNs, LoRA & QLoRA quantization.' },
+    { id: 'langgraph', label: 'LangGraph v0.2+', shortLabel: 'LangGraph', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'MULTI-AGENT', level: 96, desc: 'Stateful cyclic agent workflows, multi-agent teams, persistent checkpoints & human-in-the-loop validation.' },
+    { id: 'groq', label: 'Groq LPU Engine', shortLabel: 'Groq LPU', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'INFERENCE', level: 93, desc: 'Ultra-low latency sub-50ms TTFT acceleration for real-time agent reasoning loops.' },
+    { id: 'streamlit', label: 'Streamlit & Agent UI', shortLabel: 'Streamlit', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'PROTOTYPE', level: 90, desc: 'Rapid reactive AI dashboard prototypes, multi-agent chat interfaces & telemetry displays.' },
+    { id: 'langchain', label: 'LangChain & Vector DBs', shortLabel: 'LangChain', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'RAG & VECTORS', level: 95, desc: 'Semantic retrieval architectures, ChromaDB/Pinecone dense vector search, hybrid ranking & agent memory.' },
+    { id: 'python', label: 'Python & PyTorch', shortLabel: 'PyTorch', category: 'ai_skill', domain: 'ai', radius: 10, color: '#fb7185', tag: 'PYTHON & AI', level: 96, desc: 'Core Python, async FastAPI microservices, custom autograd backprop, CNNs, LoRA & QLoRA quantization.' },
 
     // --- Full-Stack Systems Sub-skills (MERN, Modern UI, TypeScript & Database) ---
-    { id: 'mern', label: 'MERN & Next.js Stack', category: 'fs_skill', domain: 'fullstack', radius: 10, color: '#7dd3fc', tag: 'MERN FULLSTACK', level: 96, desc: 'MongoDB, Express, React 19, Node.js, Next.js App Router, SSR/SSG pipelines & real-time WebSockets.' },
-    { id: 'tailwind_ui', label: 'Tailwind CSS & Motion', category: 'fs_skill', domain: 'fullstack', radius: 10, color: '#7dd3fc', tag: 'MODERN UI/UX', level: 95, desc: 'Responsive glassmorphism HUDs, atomic utility tokens, Framer Motion animations & cyber aesthetics.' },
-    { id: 'typescript_api', label: 'TypeScript & REST APIs', category: 'fs_skill', domain: 'fullstack', radius: 10, color: '#7dd3fc', tag: 'TYPE-SAFE BACKEND', level: 95, desc: 'Type-safe contracts, Prisma ORM, MySQL/Postgres relational schema, API clustering & backend microservices.' },
-    { id: 'db_sql_nosql', label: 'MySQL & MongoDB', category: 'fs_skill', domain: 'fullstack', radius: 10, color: '#7dd3fc', tag: 'SQL & NOSQL DB', level: 94, desc: 'Relational schema design, ACID transactions, MongoDB document pipelines, indexing & database clustering.' },
+    { id: 'mern', label: 'MERN & Next.js Stack', shortLabel: 'MERN/Next', category: 'fs_skill', domain: 'fullstack', radius: 10, color: '#7dd3fc', tag: 'MERN FULLSTACK', level: 96, desc: 'MongoDB, Express, React 19, Node.js, Next.js App Router, SSR/SSG pipelines & real-time WebSockets.' },
+    { id: 'tailwind_ui', label: 'Tailwind CSS & Motion', shortLabel: 'Tailwind', category: 'fs_skill', domain: 'fullstack', radius: 10, color: '#7dd3fc', tag: 'MODERN UI/UX', level: 95, desc: 'Responsive glassmorphism HUDs, atomic utility tokens, Framer Motion animations & cyber aesthetics.' },
+    { id: 'typescript_api', label: 'TypeScript & REST APIs', shortLabel: 'TypeScript', category: 'fs_skill', domain: 'fullstack', radius: 10, color: '#7dd3fc', tag: 'TYPE-SAFE BACKEND', level: 95, desc: 'Type-safe contracts, Prisma ORM, MySQL/Postgres relational schema, API clustering & backend microservices.' },
+    { id: 'db_sql_nosql', label: 'MySQL & MongoDB', shortLabel: 'MySQL/Mongo', category: 'fs_skill', domain: 'fullstack', radius: 10, color: '#7dd3fc', tag: 'SQL & NOSQL DB', level: 94, desc: 'Relational schema design, ACID transactions, MongoDB document pipelines, indexing & database clustering.' },
 
     // --- Modern Computer Architecture Sub-skills (Directly from CSA-222 PDF) ---
-    { id: 'verilog', label: 'Verilog HDL & GTKWave', category: 'arch_skill', domain: 'comparch', radius: 10, color: '#fdba74', tag: 'RTL SYNTHESIS', level: 95, desc: 'Hardware description language (HDL), cycle-accurate RTL testbench validation, waveform simulation & logic verification.' },
-    { id: 'riscv_pipe', label: 'RISC-V & 5-Stage Datapath', category: 'arch_skill', domain: 'comparch', radius: 10, color: '#fdba74', tag: 'CPU PIPELINING', level: 93, desc: '5-stage instruction datapath (IF/ID/EX/MEM/WB), RAW data hazard mitigation, branch prediction & assembly translation.' },
-    { id: 'systolic_ai', label: 'TPU & Systolic Arrays', category: 'arch_skill', domain: 'comparch', radius: 10, color: '#fdba74', tag: 'TENSORAX GEMM', level: 95, desc: '2D mesh systolic array matrix accelerators, parameterized PEs, spatial data reuse & low-power tensor compute.' },
-    { id: 'cache_mesi', label: 'Cache Hierarchy & MESI', category: 'arch_skill', domain: 'comparch', radius: 10, color: '#fdba74', tag: 'AMAT & COHERENCE', level: 92, desc: 'L1/L2/L3 cache associativity, AMAT latency reduction, multicore MESI snooping protocol & cache-blocked matrix tiling.' },
+    { id: 'verilog', label: 'Verilog HDL & GTKWave', shortLabel: 'Verilog', category: 'arch_skill', domain: 'comparch', radius: 10, color: '#fdba74', tag: 'RTL SYNTHESIS', level: 95, desc: 'Hardware description language (HDL), cycle-accurate RTL testbench validation, waveform simulation & logic verification.' },
+    { id: 'riscv_pipe', label: 'RISC-V & 5-Stage Datapath', shortLabel: 'RISC-V', category: 'arch_skill', domain: 'comparch', radius: 10, color: '#fdba74', tag: 'CPU PIPELINING', level: 93, desc: '5-stage instruction datapath (IF/ID/EX/MEM/WB), RAW data hazard mitigation, branch prediction & assembly translation.' },
+    { id: 'systolic_ai', label: 'TPU & Systolic Arrays', shortLabel: 'Systolic', category: 'arch_skill', domain: 'comparch', radius: 10, color: '#fdba74', tag: 'TENSORAX GEMM', level: 95, desc: '2D mesh systolic array matrix accelerators, parameterized PEs, spatial data reuse & low-power tensor compute.' },
+    { id: 'cache_mesi', label: 'Cache Hierarchy & MESI', shortLabel: 'Cache/MESI', category: 'arch_skill', domain: 'comparch', radius: 10, color: '#fdba74', tag: 'AMAT & COHERENCE', level: 92, desc: 'L1/L2/L3 cache associativity, AMAT latency reduction, multicore MESI snooping protocol & cache-blocked matrix tiling.' },
 
     // --- Computer Networks & Cloud Sub-skills ---
-    { id: 'tcp_sockets', label: 'TCP/IP & Wireshark', category: 'net_skill', domain: 'networking', radius: 10, color: '#fde047', tag: 'PROTOCOLS', level: 94, desc: 'Low-level Python sockets, 3-way handshakes, TLS 1.3 termination & Wireshark packet capture telemetry.' },
-    { id: 'cloud_vpc', label: 'AWS VPC & Private DNS', category: 'net_skill', domain: 'networking', radius: 10, color: '#fde047', tag: 'INFRASTRUCTURE', level: 92, desc: 'AWS VPC CIDR subnetting, NAT gateways, stateful security groups & dnsmasq private DNS routing.' },
+    { id: 'tcp_sockets', label: 'TCP/IP & Wireshark', shortLabel: 'TCP/IP', category: 'net_skill', domain: 'networking', radius: 10, color: '#fde047', tag: 'PROTOCOLS', level: 94, desc: 'Low-level Python sockets, 3-way handshakes, TLS 1.3 termination & Wireshark packet capture telemetry.' },
+    { id: 'cloud_vpc', label: 'AWS VPC & Private DNS', shortLabel: 'AWS VPC', category: 'net_skill', domain: 'networking', radius: 10, color: '#fde047', tag: 'INFRASTRUCTURE', level: 92, desc: 'AWS VPC CIDR subnetting, NAT gateways, stateful security groups & dnsmasq private DNS routing.' },
 
     // --- Production & Systems Sub-skills ---
-    { id: 'sysdesign', label: 'System Design & Redis', category: 'tool_skill', domain: 'tools', radius: 10, color: '#6ee7b7', tag: 'DISTRIBUTED ARCH', level: 95, desc: 'Redis caching, microservices, load balancing, multi-stage Docker containerization & CAP theorem.' },
-    { id: 'sql_analytics', label: 'Advanced SQL & Tableau', category: 'tool_skill', domain: 'tools', radius: 10, color: '#6ee7b7', tag: 'SQL & BI', level: 94, desc: 'Complex CTEs, window functions, analytics pipelines, parameter-driven dashboards & KPI intelligence.' },
-    { id: 'devops_sec', label: 'CI/CD, Git & Security', category: 'tool_skill', domain: 'tools', radius: 10, color: '#6ee7b7', tag: 'DEVSECOPS', level: 93, desc: 'Automated GitHub Actions, JWT/RBAC security, token rotation, OOP SOLID patterns & clean code.' }
+    { id: 'sysdesign', label: 'System Design & Redis', shortLabel: 'Redis/Arch', category: 'tool_skill', domain: 'tools', radius: 10, color: '#6ee7b7', tag: 'DISTRIBUTED ARCH', level: 95, desc: 'Redis caching, microservices, load balancing, multi-stage Docker containerization & CAP theorem.' },
+    { id: 'sql_analytics', label: 'Advanced SQL & Tableau', shortLabel: 'SQL/BI', category: 'tool_skill', domain: 'tools', radius: 10, color: '#6ee7b7', tag: 'SQL & BI', level: 94, desc: 'Complex CTEs, window functions, analytics pipelines, parameter-driven dashboards & KPI intelligence.' },
+    { id: 'devops_sec', label: 'CI/CD, Git & Security', shortLabel: 'CI/CD', category: 'tool_skill', domain: 'tools', radius: 10, color: '#6ee7b7', tag: 'DEVSECOPS', level: 93, desc: 'Automated GitHub Actions, JWT/RBAC security, token rotation, OOP SOLID patterns & clean code.' }
 ];
 
 const skillLinks = [
@@ -535,7 +535,10 @@ const Skills = () => {
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'top';
 
-                const labelText = isSelectedDomain ? `${node.label} [ACTIVE]` : node.label;
+                const baseLabel = (isTablet && activeDomainRef.current === 'all' && node.shortLabel)
+                    ? node.shortLabel
+                    : node.label;
+                const labelText = isSelectedDomain ? `${baseLabel} [ACTIVE]` : baseLabel;
                 const textWidth = ctx.measureText(labelText).width;
                 const halfTextWidth = textWidth / 2;
                 const sidePad = 10;
