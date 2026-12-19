@@ -1,5 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 
+const makeYPositions = (count, minY, maxY) => {
+    if (count === 1) return [(minY + maxY) / 2];
+    const step = (maxY - minY) / (count - 1);
+    return Array.from({ length: count }, (_, i) => minY + i * step);
+};
+
 const ParticleBackground3D = () => {
     const canvasRef = useRef(null);
 
@@ -28,151 +34,95 @@ const ParticleBackground3D = () => {
             ctx.scale(dpr, dpr);
         };
         resize();
-        window.addEventListener('resize', resize);
 
         const getLayerConfig = () => {
             const isMobile = w < 768;
             const isSmallMobile = w < 480;
 
-            // Wide central corridor with generous edge clearance to prevent text clipping
-            const isSmallScreen = w < 1200;
-            const padLeft = isMobile ? w * 0.05 : (isSmallScreen ? 165 : 185);
-            const padRight = isMobile ? w * 0.05 : (isSmallScreen ? 175 : 195);
+            if (isMobile) {
+                const outerR = isSmallMobile ? 3.8 : 4.6;
+                const innerR = isSmallMobile ? 3.4 : 4.2;
+                const y5 = makeYPositions(4, 0.36, 0.80);
+                const y4 = makeYPositions(3, 0.42, 0.74);
+                const mobLeftX = Math.max(26, w * 0.07);
+                const mobRightX = Math.min(w - 26, w * 0.93);
 
-            const xPositions = isMobile
-                ? [w * 0.04, w * 0.28, w * 0.72, w * 0.96]
-                : [
-                    Math.max(padLeft, w * 0.12),
-                    w * 0.29,
-                    w * 0.71,
-                    Math.min(w - padRight, w * 0.88)
-                ];
+                return {
+                    layers: [
+                        { name: isSmallMobile ? 'INPUT' : 'INPUT LAYER', color: '#ff334b', rgb: '255, 51, 75', x: mobLeftX, nodes: y5.map((py) => ({ y: h * py, radius: outerR })) },
+                        { name: 'HIDDEN 1', color: '#f97316', rgb: '249, 115, 22', x: w * 0.24, nodes: y4.map((py) => ({ y: h * py, radius: innerR })) },
+                        { name: 'HIDDEN 2', color: '#e11d48', rgb: '225, 29, 72', x: w * 0.76, nodes: y4.map((py) => ({ y: h * py, radius: innerR })) },
+                        { name: isSmallMobile ? 'OUTPUT' : 'OUTPUT LAYER', color: '#10b981', rgb: '16, 185, 129', x: mobRightX, nodes: y5.map((py) => ({ y: h * py, radius: outerR })) }
+                    ],
+                    wingPairs: [[0, 1], [2, 3]]
+                };
+            }
 
-            const inputLabels = isSmallMobile
-                ? ['[IN_0] Ingest', '[IN_1] Vector', '[IN_2] Prompt', '[IN_3] Stream']
-                : isMobile
-                    ? ['[IN_00] Data Ingest', '[IN_01] 768D Mesh', '[IN_02] Agent Loop', '[IN_03] WebRTC']
-                    : ['[IN_00] Data Ingest', '[IN_01] 768D Vector Mesh', '[IN_02] Agentic Prompt Loop', '[IN_03] WebRTC / TCP Stream'];
+            const y5 = makeYPositions(5, 0.34, 0.82);
+            const y4 = makeYPositions(4, 0.39, 0.77);
 
-            const outputLabels = isSmallMobile
-                ? ['[OUT_0] API', '[OUT_1] Agent', '[OUT_2] Embed', '[OUT_3] Telemetry']
-                : isMobile
-                    ? ['[OUT_00] Sub-80ms', '[OUT_01] Auto Action', '[OUT_02] PCA Embed', '[OUT_03] Telemetry']
-                    : ['[OUT_00] Sub-80ms Inference', '[OUT_01] Autonomous Agent', '[OUT_02] PCA 2D Embeddings', '[OUT_03] Production Telemetry'];
+            const leftX = Math.max(48, w * 0.055);
+            const rightX = Math.min(w - 48, w * 0.945);
 
-            const layers = [
-                // Layer 0: Input Layer (Crimson Scarlet)
-                {
-                    name: 'INPUT LAYER',
-                    color: '#ff334b',
-                    x: xPositions[0],
-                    nodes: Array.from({ length: 4 }, (_, i) => ({
-                        label: inputLabels[i] || `X${i}`,
-                        y: h * (isMobile ? 0.35 + i * 0.14 : 0.33 + i * 0.15),
-                        radius: isSmallMobile ? 4.5 : (isMobile ? 5.5 : 8)
-                    }))
-                },
-                // Layer 1: Hidden Layer 1 (Amber Ember)
-                {
-                    name: 'HIDDEN 1',
-                    color: '#f97316',
-                    x: xPositions[1],
-                    nodes: Array.from({ length: 4 }, (_, i) => ({
-                        label: `H1_${i}`,
-                        y: h * (isMobile ? 0.34 + i * 0.14 : 0.31 + i * 0.16),
-                        radius: isSmallMobile ? 3.5 : (isMobile ? 4.5 : 7)
-                    }))
-                },
-                // Layer 2: Hidden Layer 2 (Warm Ruby)
-                {
-                    name: 'HIDDEN 2',
-                    color: '#e11d48',
-                    x: xPositions[2],
-                    nodes: Array.from({ length: 4 }, (_, i) => ({
-                        label: `H2_${i}`,
-                        y: h * (isMobile ? 0.34 + i * 0.14 : 0.31 + i * 0.16),
-                        radius: isSmallMobile ? 3.5 : (isMobile ? 4.5 : 7)
-                    }))
-                },
-                // Layer 3: Output Layer (Jade Green)
-                {
-                    name: 'OUTPUT LAYER',
-                    color: '#10b981',
-                    x: xPositions[3],
-                    nodes: Array.from({ length: 4 }, (_, i) => ({
-                        label: outputLabels[i] || `Y${i}`,
-                        y: h * (isMobile ? 0.35 + i * 0.14 : 0.33 + i * 0.15),
-                        radius: isSmallMobile ? 4.5 : (isMobile ? 5.5 : 8)
-                    }))
-                }
-            ];
-
-            return layers;
+            return {
+                layers: [
+                    { name: 'INPUT LAYER', color: '#ff334b', rgb: '255, 51, 75', x: leftX, nodes: y5.map((py) => ({ y: h * py, radius: 6.5 })) },
+                    { name: 'HIDDEN 1', color: '#f97316', rgb: '249, 115, 22', x: w * 0.205, nodes: y4.map((py) => ({ y: h * py, radius: 5.8 })) },
+                    { name: 'HIDDEN 2', color: '#e11d48', rgb: '225, 29, 72', x: w * 0.795, nodes: y4.map((py) => ({ y: h * py, radius: 5.8 })) },
+                    { name: 'OUTPUT LAYER', color: '#10b981', rgb: '16, 185, 129', x: rightX, nodes: y5.map((py) => ({ y: h * py, radius: 6.5 })) }
+                ],
+                wingPairs: [[0, 1], [2, 3]]
+            };
         };
 
-        const createPhotons = (layers) => {
+        const evalBezierPoint = (x1, y1, x2, y2, t) => {
+            const cpX = (x1 + x2) / 2;
+            const mt = 1 - t;
+            const x = mt * mt * mt * x1 + 3 * mt * mt * t * cpX + 3 * mt * t * t * cpX + t * t * t * x2;
+            const y = mt * mt * mt * y1 + 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t * y2;
+            return { x, y };
+        };
+
+        const createPhotons = (layers, wingPairs) => {
             const photons = [];
-            for (let l = 0; l < layers.length - 1; l++) {
-                const currentLayer = layers[l];
-                const nextLayer = layers[l + 1];
+            const baseSpeed = 0.0020;
 
-                currentLayer.nodes.forEach((nA, idxA) => {
-                    const targetIdx = (idxA + l) % nextLayer.nodes.length;
-                    const nB = nextLayer.nodes[targetIdx];
+            wingPairs.forEach(([aIdx, bIdx], pairOrder) => {
+                const layerA = layers[aIdx];
+                const layerB = layers[bIdx];
+                const isLeftWing = aIdx === 0;
+                const stageOffset = isLeftWing ? 0 : 0.45;
 
-                    photons.push({
-                        x1: currentLayer.x,
-                        y1: nA.y,
-                        x2: nextLayer.x,
-                        y2: nB.y,
-                        progress: Math.random(),
-                        speed: 0.0014 + Math.random() * 0.0012,
-                        color: currentLayer.color
+                layerA.nodes.forEach((nA, idxA) => {
+                    layerB.nodes.forEach((nB, idxB) => {
+                        if ((idxA + idxB) % 2 !== 0) return;
+
+                        const phase = (stageOffset + (idxA + idxB) * 0.12 + pairOrder * 0.08) % 1;
+                        photons.push({
+                            x1: layerA.x,
+                            y1: nA.y,
+                            x2: layerB.x,
+                            y2: nB.y,
+                            progress: phase,
+                            speed: baseSpeed,
+                            color: isLeftWing ? layerA.color : layerB.color
+                        });
                     });
                 });
-            }
+            });
+
             return photons;
         };
 
-        const createFloatingFormulas = () => {
-            const isMobile = w < 768;
-            const isSmallMobile = w < 480;
-
-            const formulaTexts = [
-                { text: 'z = wᵀx + b', color: '#ff334b', px: 0.06, py: 0.28 },
-                { text: 'σ(z) = 1/(1+e⁻ᶻ)', color: '#f97316', px: isMobile ? 0.05 : 0.18, py: isMobile ? 0.48 : 0.38 },
-                { text: 'σ\'(z) = σ(z)(1-σ(z))', color: '#e4e4e7', px: 0.15, py: 0.72 },
-                { text: 'ŷ = Xw + b', color: '#ff4d61', px: 0.24, py: 0.82 },
-                { text: 'J(w,b) = ½n Σ(yᵢ-ŷᵢ)²', color: '#fb7185', px: isMobile ? 0.85 : 0.76, py: isMobile ? 0.52 : 0.80 },
-                { text: 'w := w - α(∂J/∂w)', color: '#f59e0b', px: 0.82, py: 0.42 },
-                { text: 'β = (XᵀX)⁻¹Xᵀy', color: '#10b981', px: 0.92, py: 0.28 },
-                { text: 'Acc = (TP+TN)/Total', color: '#a1a1aa', px: 0.88, py: 0.72 }
-            ];
-
-            // Filter out dense formulas on mobile to keep layout clean
-            const filtered = isSmallMobile
-                ? [formulaTexts[0], formulaTexts[1], formulaTexts[5], formulaTexts[6]]
-                : (isMobile ? formulaTexts.slice(0, 6) : formulaTexts);
-
-            return filtered.map((f, i) => ({
-                text: f.text,
-                color: f.color,
-                x: w * f.px,
-                baseY: h * f.py,
-                phase: i * 1.3,
-                speed: 0.0008 + i * 0.0003
-            }));
-        };
-
-        let layers = getLayerConfig();
-        let photons = createPhotons(layers);
-        let floatingFormulas = createFloatingFormulas();
+        let { layers, wingPairs } = getLayerConfig();
+        let photons = createPhotons(layers, wingPairs);
 
         const handleResize = () => {
             resize();
-            layers = getLayerConfig();
-            photons = createPhotons(layers);
-            floatingFormulas = createFloatingFormulas();
+            const cfg = getLayerConfig();
+            layers = cfg.layers;
+            wingPairs = cfg.wingPairs;
+            photons = createPhotons(layers, wingPairs);
         };
 
         let mouseX = -1000;
@@ -184,7 +134,7 @@ const ParticleBackground3D = () => {
         };
 
         window.addEventListener('resize', handleResize);
-        window.addEventListener('mousemove', handleMouseMove);
+        window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
         const render = () => {
             const width = w;
@@ -194,161 +144,159 @@ const ParticleBackground3D = () => {
 
             ctx.clearRect(0, 0, width, height);
 
-            // 1. Draw Visible Network Connection Lines (Streamlined on mobile for clean, uncluttered look)
-            for (let l = 0; l < layers.length - 1; l++) {
-                const currentLayer = layers[l];
-                const nextLayer = layers[l + 1];
+            // Detect hovered node once per frame so all its outgoing/incoming connections light up cleanly
+            let hoveredLayerIdx = -1;
+            let hoveredNodeIdx = -1;
+            layers.forEach((layer, lIdx) => {
+                layer.nodes.forEach((node, nIdx) => {
+                    if (Math.hypot(mouseX - layer.x, mouseY - node.y) < 34) {
+                        hoveredLayerIdx = lIdx;
+                        hoveredNodeIdx = nIdx;
+                    }
+                });
+            });
 
-                currentLayer.nodes.forEach((nodeA, idxA) => {
-                    nextLayer.nodes.forEach((nodeB, idxB) => {
-                        // On mobile, only connect direct & adjacent nodes to keep lines clean and elegant
-                        if (isMobile && Math.abs(idxA - idxB) > 1) return;
+            // 1. Draw structured S-Bezier connections across all wing layers
+            wingPairs.forEach(([aIdx, bIdx]) => {
+                const layerA = layers[aIdx];
+                const layerB = layers[bIdx];
+                const cpX = (layerA.x + layerB.x) / 2;
 
-                        const midX = (currentLayer.x + nextLayer.x) / 2;
-                        const midY = (nodeA.y + nodeB.y) / 2;
-                        const isMouseNear = Math.hypot(mouseX - midX, mouseY - midY) < 140;
+                layerA.nodes.forEach((nodeA, idxA) => {
+                    layerB.nodes.forEach((nodeB, idxB) => {
+                        const isNodeHighlighted =
+                            (hoveredLayerIdx === aIdx && hoveredNodeIdx === idxA) ||
+                            (hoveredLayerIdx === bIdx && hoveredNodeIdx === idxB);
 
                         ctx.beginPath();
-                        ctx.moveTo(currentLayer.x, nodeA.y);
-                        ctx.lineTo(nextLayer.x, nodeB.y);
+                        ctx.moveTo(layerA.x, nodeA.y);
+                        ctx.bezierCurveTo(cpX, nodeA.y, cpX, nodeB.y, layerB.x, nodeB.y);
 
-                        if (isMouseNear) {
-                            ctx.strokeStyle = currentLayer.color;
-                            ctx.lineWidth = isMobile ? 1.2 : 1.8;
-                            ctx.globalAlpha = 0.7;
+                        if (isNodeHighlighted) {
+                            const activeColor = hoveredLayerIdx === bIdx ? layerB.rgb : layerA.rgb;
+                            ctx.strokeStyle = `rgba(${activeColor}, 0.82)`;
+                            ctx.lineWidth = 1.65;
+                            ctx.shadowColor = hoveredLayerIdx === bIdx ? layerB.color : layerA.color;
+                            ctx.shadowBlur = 10;
                         } else {
-                            ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-                            ctx.lineWidth = isMobile ? 0.7 : 1.2;
-                            ctx.globalAlpha = isMobile ? 0.15 : 0.40;
+                            const grad = ctx.createLinearGradient(layerA.x, nodeA.y, layerB.x, nodeB.y);
+                            const alpha = isMobile ? 0.24 : 0.34;
+                            grad.addColorStop(0, `rgba(${layerA.rgb}, ${alpha})`);
+                            grad.addColorStop(1, `rgba(${layerB.rgb}, ${alpha})`);
+                            ctx.strokeStyle = grad;
+                            ctx.lineWidth = isMobile ? 0.8 : 1.1;
+                            ctx.shadowColor = aIdx === 0 ? layerA.color : layerB.color;
+                            ctx.shadowBlur = isMobile ? 2 : 5;
                         }
                         ctx.stroke();
-                        ctx.globalAlpha = 1;
+                        ctx.shadowBlur = 0;
+                    });
+                });
+            });
+
+            // 1b. Open curved bridge arcs passing behind the Hero title (HIDDEN 1 <-> HIDDEN 2)
+            if (!isSmallMobile) {
+                const h1 = layers[1];
+                const h2 = layers[2];
+                const centerHoverDist = Math.hypot(mouseX - width * 0.5, mouseY - height * 0.52);
+                const centerHoverBoost = centerHoverDist < 220 ? (1 - centerHoverDist / 220) * 0.18 : 0;
+
+                h1.nodes.forEach((nodeA, idxA) => {
+                    h2.nodes.forEach((nodeB, idxB) => {
+                        if (Math.abs(idxA - idxB) > 2) return;
+
+                        const isNodeBridgeLit =
+                            (hoveredLayerIdx === 1 && hoveredNodeIdx === idxA) ||
+                            (hoveredLayerIdx === 2 && hoveredNodeIdx === idxB);
+
+                        const archOffset = idxA === idxB
+                            ? (idxA < h1.nodes.length / 2 ? -64 : 64)
+                            : (idxA - idxB) * 26;
+
+                        const cp1X = h1.x + (h2.x - h1.x) * 0.36;
+                        const cp2X = h1.x + (h2.x - h1.x) * 0.64;
+                        const cp1Y = nodeA.y + archOffset;
+                        const cp2Y = nodeB.y - archOffset * 0.6;
+
+                        ctx.beginPath();
+                        ctx.moveTo(h1.x, nodeA.y);
+                        ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, h2.x, nodeB.y);
+
+                        const midAlpha = isNodeBridgeLit ? 0.28 : 0.03 + centerHoverBoost;
+                        const edgeAlpha = isNodeBridgeLit ? 0.45 : 0.20 + centerHoverBoost * 0.5;
+
+                        const bridgeGrad = ctx.createLinearGradient(h1.x, nodeA.y, h2.x, nodeB.y);
+                        bridgeGrad.addColorStop(0, `rgba(${h1.rgb}, ${edgeAlpha})`);
+                        bridgeGrad.addColorStop(0.32, `rgba(${h1.rgb}, ${midAlpha * 1.4})`);
+                        bridgeGrad.addColorStop(0.5, `rgba(229, 9, 20, ${midAlpha})`);
+                        bridgeGrad.addColorStop(0.68, `rgba(${h2.rgb}, ${midAlpha * 1.4})`);
+                        bridgeGrad.addColorStop(1, `rgba(${h2.rgb}, ${edgeAlpha})`);
+
+                        ctx.strokeStyle = bridgeGrad;
+                        ctx.lineWidth = isNodeBridgeLit || centerHoverBoost > 0.05 ? 1.15 : (isMobile ? 0.6 : 0.85);
+                        ctx.stroke();
                     });
                 });
             }
 
-            // 2. Animate Photon Dots Sliding Along the Lines
+            // 2. Synchronized forward-pass dots gliding smoothly along Bezier connections
             photons.forEach((p) => {
                 p.progress += p.speed;
-                if (p.progress >= 1) {
-                    p.progress = 0;
-                }
+                if (p.progress >= 1) p.progress -= 1;
 
-                const px = p.x1 + (p.x2 - p.x1) * p.progress;
-                const py = p.y1 + (p.y2 - p.y1) * p.progress;
+                const { x, y } = evalBezierPoint(p.x1, p.y1, p.x2, p.y2, p.progress);
 
                 ctx.beginPath();
-                ctx.arc(px, py, isSmallMobile ? 2 : (isMobile ? 2.5 : 3.5), 0, Math.PI * 2);
+                ctx.arc(x, y, isSmallMobile ? 1.8 : (isMobile ? 2.3 : 2.8), 0, Math.PI * 2);
                 ctx.fillStyle = '#ffffff';
                 ctx.shadowColor = p.color;
-                ctx.shadowBlur = isMobile ? 4 : 12;
+                ctx.shadowBlur = isMobile ? 5 : 11;
                 ctx.fill();
                 ctx.shadowBlur = 0;
             });
 
-            // 3. Render Ambient Floating Math Formulas in Background Space (With Interactive Proximity Glow)
-            const time = Date.now();
-            floatingFormulas.forEach((item) => {
-                const floatY = item.baseY + Math.sin(time * item.speed + item.phase) * 8;
-                const distToMouse = Math.hypot(mouseX - item.x, mouseY - floatY);
-                const isHovered = distToMouse < 110;
-
-                const fontSz = isSmallMobile ? "600 7.5px" : (isMobile ? "600 8.5px" : (isHovered ? "700 11px" : "600 9.8px"));
-                ctx.font = `${fontSz} 'Fira Code', 'JetBrains Mono', monospace`;
-                
-                if (isHovered) {
-                    ctx.fillStyle = '#ffffff';
-                    ctx.globalAlpha = 0.95;
-                    ctx.shadowColor = item.color;
-                    ctx.shadowBlur = 14;
-                } else {
-                    ctx.fillStyle = item.color;
-                    ctx.globalAlpha = isMobile ? 0.28 : 0.40;
-                    ctx.shadowColor = '#000000';
-                    ctx.shadowBlur = 4;
-                }
-
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(item.text, item.x, floatY);
-                ctx.shadowBlur = 0;
-                ctx.globalAlpha = 1;
-            });
-
-            // 4. Draw Layer Header Titles & Nodes (Razor Sharp Monospace Precision)
+            // 3. Layer headers and luminous concentric nodes
             layers.forEach((layer, layerIdx) => {
-                const isOuterLayer = layerIdx === 0 || layerIdx === layers.length - 1;
-
-                // Header Titles: Centered cleanly above their respective node columns
-                const headerY = isSmallMobile ? height * 0.10 : (isMobile ? height * 0.11 : height * 0.19);
-                const fontSize = isSmallMobile ? "800 8.5px" : (isMobile ? "800 9.5px" : "800 12px");
+                const headerY = isSmallMobile ? height * 0.22 : (isMobile ? height * 0.24 : height * 0.27);
+                const fontSize = isSmallMobile ? '700 9px' : (isMobile ? '700 10.5px' : '700 13px');
                 ctx.font = `${fontSize} 'Fira Code', 'JetBrains Mono', monospace`;
                 ctx.fillStyle = layer.color;
 
-                let displayName = layer.name;
-                if (isSmallMobile) {
-                    if (layerIdx === 0) displayName = 'INPUT';
-                    else if (layerIdx === 3) displayName = 'OUTPUT';
-                }
-
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'bottom';
-                ctx.globalAlpha = 0.95;
-                ctx.shadowColor = '#000000';
-                ctx.shadowBlur = 4;
-                ctx.fillText(displayName, layer.x, headerY);
-                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 0.52;
+                ctx.fillText(layer.name, layer.x, headerY);
                 ctx.globalAlpha = 1;
 
-                // Layer Nodes
-                layer.nodes.forEach((node) => {
-                    const distToMouse = Math.hypot(mouseX - layer.x, mouseY - node.y);
-                    const isHovered = distToMouse < 30;
+                layer.nodes.forEach((node, nodeIdx) => {
+                    const isHovered = hoveredLayerIdx === layerIdx && hoveredNodeIdx === nodeIdx;
 
-                    // Outer Ring
+                    const haloRadius = node.radius * (isHovered ? 6.5 : 5);
+                    const halo = ctx.createRadialGradient(layer.x, node.y, 0, layer.x, node.y, haloRadius);
+                    halo.addColorStop(0, `rgba(${layer.rgb}, ${isHovered ? 0.45 : 0.24})`);
+                    halo.addColorStop(0.5, `rgba(${layer.rgb}, ${isHovered ? 0.14 : 0.06})`);
+                    halo.addColorStop(1, `rgba(${layer.rgb}, 0)`);
+
                     ctx.beginPath();
-                    ctx.arc(layer.x, node.y, node.radius + (isHovered ? 6 : (isMobile ? 2 : 4)), 0, Math.PI * 2);
+                    ctx.arc(layer.x, node.y, haloRadius, 0, Math.PI * 2);
+                    ctx.fillStyle = halo;
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(layer.x, node.y, node.radius + (isHovered ? 4.5 : 3), 0, Math.PI * 2);
                     ctx.strokeStyle = isHovered ? '#ffffff' : layer.color;
-                    ctx.lineWidth = isHovered ? 2 : 1.2;
-                    ctx.globalAlpha = isOuterLayer ? (isHovered ? 0.95 : (isMobile ? 0.35 : 0.6)) : 0.25;
+                    ctx.lineWidth = isHovered ? 1.5 : 1;
+                    ctx.globalAlpha = isHovered ? 0.92 : 0.55;
                     ctx.stroke();
                     ctx.globalAlpha = 1;
 
-                    // Inner Core Dot
                     ctx.beginPath();
-                    ctx.arc(layer.x, node.y, node.radius / 1.7, 0, Math.PI * 2);
+                    ctx.arc(layer.x, node.y, node.radius * 0.55, 0, Math.PI * 2);
                     ctx.fillStyle = isHovered ? '#ffffff' : layer.color;
-                    ctx.globalAlpha = isHovered ? 1 : (isMobile ? 0.7 : 0.85);
-                    if (isHovered) {
-                        ctx.shadowColor = layer.color;
-                        ctx.shadowBlur = 18;
-                    }
+                    ctx.shadowColor = layer.color;
+                    ctx.shadowBlur = isHovered ? 16 : 8;
                     ctx.fill();
                     ctx.shadowBlur = 0;
-                    ctx.globalAlpha = 1;
-
-                    // Labels for Outer Layers (Input & Output) - DESKTOP ONLY
-                    if (isOuterLayer && !isMobile) {
-                        const fontSize = isHovered ? "700 10.5px" : "600 10px";
-                        ctx.font = `${fontSize} 'Fira Code', 'JetBrains Mono', monospace`;
-                        ctx.fillStyle = isHovered 
-                            ? '#ffffff' 
-                            : (layerIdx === 0 ? 'rgba(255, 140, 155, 0.92)' : 'rgba(110, 231, 183, 0.92)');
-
-                        const textOffset = 12;
-                        const isLeft = layerIdx === 0;
-                        ctx.textAlign = isLeft ? 'right' : 'left';
-                        
-                        const textX = isLeft
-                            ? layer.x - node.radius - textOffset
-                            : layer.x + node.radius + textOffset;
-
-                        ctx.textBaseline = 'middle';
-                        ctx.shadowColor = isHovered ? layer.color : '#000000';
-                        ctx.shadowBlur = isHovered ? 10 : 4;
-                        ctx.fillText(node.label, textX, node.y);
-                        ctx.shadowBlur = 0;
-                    }
                 });
             });
 
