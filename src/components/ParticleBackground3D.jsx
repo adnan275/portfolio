@@ -197,6 +197,20 @@ const ParticleBackground3D = () => {
                 });
             });
 
+            const isNearWire = (x1, y1, cpX, y2, x2) => {
+                const minX = Math.min(x1, x2) - 16;
+                const maxX = Math.max(x1, x2) + 16;
+                const minY = Math.min(y1, y2) - 16;
+                const maxY = Math.max(y1, y2) + 16;
+                if (mouseX < minX || mouseX > maxX || mouseY < minY || mouseY > maxY) return false;
+
+                for (let step = 1; step <= 9; step++) {
+                    const pt = evalBezierPoint(x1, y1, cpX, y1, cpX, y2, x2, y2, step / 10);
+                    if (Math.hypot(mouseX - pt.x, mouseY - pt.y) < 14) return true;
+                }
+                return false;
+            };
+
             // 1. Draw structured S-Bezier connections across all wing layers
             wingPairs.forEach(([aIdx, bIdx]) => {
                 const layerA = layers[aIdx];
@@ -208,17 +222,21 @@ const ParticleBackground3D = () => {
                         const isNodeHighlighted =
                             (hoveredLayerIdx === aIdx && hoveredNodeIdx === idxA) ||
                             (hoveredLayerIdx === bIdx && hoveredNodeIdx === idxB);
+                        const isWireHovered = !isNodeHighlighted && isNearWire(layerA.x, nodeA.y, cpX, nodeB.y, layerB.x);
+                        const isLit = isNodeHighlighted || isWireHovered;
 
                         ctx.beginPath();
                         ctx.moveTo(layerA.x, nodeA.y);
                         ctx.bezierCurveTo(cpX, nodeA.y, cpX, nodeB.y, layerB.x, nodeB.y);
 
-                        if (isNodeHighlighted) {
-                            const activeColor = hoveredLayerIdx === bIdx ? layerB.rgb : layerA.rgb;
-                            ctx.strokeStyle = `rgba(${activeColor}, 0.82)`;
-                            ctx.lineWidth = 1.65;
-                            ctx.shadowColor = hoveredLayerIdx === bIdx ? layerB.color : layerA.color;
-                            ctx.shadowBlur = 10;
+                        if (isLit) {
+                            const grad = ctx.createLinearGradient(layerA.x, nodeA.y, layerB.x, nodeB.y);
+                            grad.addColorStop(0, `rgba(${layerA.rgb}, 0.92)`);
+                            grad.addColorStop(1, `rgba(${layerB.rgb}, 0.92)`);
+                            ctx.strokeStyle = grad;
+                            ctx.lineWidth = isWireHovered ? 2.0 : 1.7;
+                            ctx.shadowColor = aIdx === 0 ? layerA.color : layerB.color;
+                            ctx.shadowBlur = isWireHovered ? 14 : 10;
                         } else {
                             const grad = ctx.createLinearGradient(layerA.x, nodeA.y, layerB.x, nodeB.y);
                             const alpha = isMobile ? 0.18 : 0.34;
