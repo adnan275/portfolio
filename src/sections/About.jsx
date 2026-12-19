@@ -99,26 +99,20 @@ const About = () => {
 
                     <motion.div
                         className="about-visual perspective-container"
-                        initial={{ opacity: 0, x: 30, rotate: 5 }}
-                        whileInView={{ opacity: 1, x: 0, rotate: 2 }}
+                        initial={{ opacity: 0, x: 30, rotate: 3 }}
+                        whileInView={{ opacity: 1, x: 0, rotate: 1.5 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.7, ease: "easeOut" }}
                     >
-                        <div className="visual-card card-3d hover-lift-3d gpu-accelerated">
-                            <div className="window-controls">
-                                <span></span><span></span><span></span>
-                            </div>
-                            <div className="code-block">
-                                <pre>
-                                    <code>
-                                        {`const developer = {
-  name: 'Adnan',
-  role: 'Software Engineer',
-  focus: 'Full Stack & AI',
-  passion: 'Scalable Systems'
-};`}
-                                    </code>
-                                </pre>
+                        <div className="visual-card portrait-card card-3d hover-lift-3d gpu-accelerated">
+                            <img
+                                src="/adnan.jpg"
+                                alt="Adnan Rizvi"
+                                className="about-portrait-img"
+                                loading="lazy"
+                            />
+                            <div className="portrait-overlay">
+                                <span className="portrait-tag">ADNAN RIZVI // AI &amp; FULL-STACK</span>
                             </div>
                         </div>
                         <div className="gradient-orb float-3d"></div>
