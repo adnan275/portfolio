@@ -88,15 +88,18 @@
 }
 
 @media (max-width: 768px) {
-    .footer-columns {
+    .site-footer .footer-columns {
         grid-template-columns: 1fr;
         gap: 1.75rem;
+        padding-bottom: 2rem;
     }
 
-    .footer-content {
+    .site-footer .footer-content {
         flex-direction: column;
         gap: 1rem;
         text-align: center;
+        padding-top: 0.25rem;
+        padding-bottom: 1.25rem;
     }
 }
 
