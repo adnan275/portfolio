@@ -1,4 +1,4 @@
-.about-heading-mobile {
+.about-section .about-heading-mobile {
     display: none;
 }
 
@@ -311,12 +311,12 @@ pre {
 }
 
 @media (max-width: 900px) {
-    .about-heading-mobile {
+    .about-section .about-heading-mobile {
         display: block;
         margin-bottom: 1.5rem;
     }
 
-    .about-heading-desktop {
+    .about-intro-content .about-heading-desktop {
         display: none;
     }
 
