@@ -305,11 +305,11 @@ const ParticleBackground3D = () => {
 
                 let alpha = 1;
                 if (p.isBridge) {
-                    if (p.progress > 0.36 && p.progress < 0.64) return;
-                    if (p.progress <= 0.36) {
-                        alpha = Math.max(0, 1 - Math.max(0, (p.progress - 0.14) / 0.22));
+                    if (p.progress > 0.15 && p.progress < 0.85) return;
+                    if (p.progress <= 0.15) {
+                        alpha = Math.max(0, 1 - Math.max(0, (p.progress - 0.02) / 0.13));
                     } else {
-                        alpha = Math.min(1, Math.max(0, (p.progress - 0.64) / 0.22));
+                        alpha = Math.min(1, Math.max(0, (p.progress - 0.85) / 0.13));
                     }
                     alpha *= 0.85;
                     if (alpha <= 0.02) return;
