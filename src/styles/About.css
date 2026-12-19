@@ -1,3 +1,7 @@
+.about-heading-mobile {
+    display: none;
+}
+
 .about-intro-grid {
     display: grid;
     grid-template-columns: 1fr 0.8fr;
@@ -307,12 +311,22 @@ pre {
 }
 
 @media (max-width: 900px) {
+    .about-heading-mobile {
+        display: block;
+        margin-bottom: 1.5rem;
+    }
+
+    .about-heading-desktop {
+        display: none;
+    }
+
     .about-intro-grid {
         grid-template-columns: 1fr;
         gap: 3rem;
     }
 
     .about-visual {
+        order: -1;
         padding: 1rem 0;
         width: 100%;
     }

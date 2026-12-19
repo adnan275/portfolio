@@ -65,6 +65,7 @@ const About = () => {
         <section id="about" className="section-padding about-section">
             <div className="container">
                 {/* Intro Section: Text + Visual Card */}
+                <h2 className="heading-lg about-heading-mobile">About Me</h2>
                 <div className="about-intro-grid perspective-container">
                     <motion.div
                         className="about-intro-content"
@@ -73,7 +74,7 @@ const About = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h2 className="heading-lg" style={{ marginBottom: '2rem' }}>About Me</h2>
+                        <h2 className="heading-lg about-heading-desktop" style={{ marginBottom: '2rem' }}>About Me</h2>
                         <p>
                             I'm a <span className="about-highlight">Software Engineer</span> passionate about building high-performance applications and intelligent systems.
                             My approach combines strong engineering fundamentals with a curiosity for cutting-edge AI technologies.
