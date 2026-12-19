@@ -1,21 +1,62 @@
 .site-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 2rem 0 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 3rem 0 0 0;
     color: var(--text-secondary);
     font-size: 0.9rem;
+    background: var(--bg-primary);
     overflow: hidden;
 }
 
-.footer-content {
+.site-footer .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+    text-align: center;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.footer-col-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+}
+
+.footer-col-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.22s ease;
+}
+
+.footer-col-link:hover {
+    color: var(--text-primary);
+}
+
+.site-footer .footer-content {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding-top: 0.75rem;
     padding-bottom: 1.5rem;
 }
 
 .copyright {
     font-weight: 500;
-    color: var(--text-primary);
+    font-size: 0.84rem;
+    color: var(--text-muted);
 }
 
 .footer-ghost-marquee {
@@ -47,6 +88,11 @@
 }
 
 @media (max-width: 768px) {
+    .footer-columns {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
     .footer-content {
         flex-direction: column;
         gap: 1rem;
