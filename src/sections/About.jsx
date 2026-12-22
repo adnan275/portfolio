@@ -76,11 +76,11 @@ const About = () => {
                     >
                         <h2 className="heading-lg about-heading-desktop" style={{ marginBottom: '2rem' }}>About Me</h2>
                         <p>
-                            I'm a <span className="about-highlight">Software Engineer</span> passionate about building high-performance applications and intelligent systems.
-                            My approach combines strong engineering fundamentals with a curiosity for cutting-edge AI technologies.
+                            I'm a <span className="about-highlight">Software Engineer</span> specializing in Agentic AI, RAG pipelines, and high-performance backend systems.
+                            My work bridges strong CS and system design fundamentals with applied machine learning and quantitative modeling.
                         </p>
                         <p>
-                            Whether it's architecting scalable backends or developing agentic AI workflows, I focus on writing <span className="about-highlight">clean, maintainable code</span> that solves real-world problems at scale.
+                            From engineering sub-millisecond local vector engines and multimodal deep learning models to architecting scalable full-stack APIs, I focus on <span className="about-highlight">shipping reliable, production-grade systems</span> that solve real-world problems at scale.
                         </p>
                         <div className="about-quick-stats">
                             <div className="quick-stat-item">
