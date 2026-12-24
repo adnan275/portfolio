@@ -3,13 +3,13 @@ import { createPortal } from 'react-dom';
 import {
     IoClose,
     IoDownloadOutline,
-    IoExpandOutline,
-    IoDocumentTextOutline
+    IoExpandOutline
 } from 'react-icons/io5';
 import { useLenis } from './LenisProvider';
 import '../styles/ResumeModal.css';
 
-const RESUME_URL = '/ADNAN_RIZVI_Resume.pdf';
+const RESUME_PDF_URL = '/ADNAN_RIZVI_Resume.pdf';
+const RESUME_PREVIEW_URL = '/ADNAN_RIZVI_Resume_preview.png';
 
 const ResumeModal = ({ isOpen, onClose }) => {
     const lenisRef = useLenis();
@@ -51,33 +51,28 @@ const ResumeModal = ({ isOpen, onClose }) => {
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="resume-modal-header">
-                    <div className="resume-modal-title">
-                        <span className="resume-title-icon">
-                            <IoDocumentTextOutline size={18} />
-                        </span>
-                        <span>ADNAN_RIZVI_Resume.pdf</span>
-                    </div>
+                    <span className="resume-modal-title">Resume</span>
 
                     <div className="resume-modal-actions">
                         <a
-                            href={RESUME_URL}
+                            href={RESUME_PDF_URL}
+                            download="ADNAN_RIZVI_Resume.pdf"
+                            className="resume-action-btn"
+                            title="Download Resume"
+                        >
+                            <IoDownloadOutline size={16} />
+                            <span className="resume-btn-label">Download</span>
+                        </a>
+
+                        <a
+                            href={RESUME_PDF_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="resume-action-btn"
                             title="Full Screen"
                         >
-                            <IoExpandOutline size={17} />
+                            <IoExpandOutline size={16} />
                             <span className="resume-btn-label">Full Screen</span>
-                        </a>
-
-                        <a
-                            href={RESUME_URL}
-                            download="ADNAN_RIZVI_Resume.pdf"
-                            className="resume-action-btn resume-action-primary"
-                            title="Download Resume"
-                        >
-                            <IoDownloadOutline size={17} />
-                            <span className="resume-btn-label">Download</span>
                         </a>
 
                         <button
@@ -92,12 +87,14 @@ const ResumeModal = ({ isOpen, onClose }) => {
                     </div>
                 </div>
 
-                <div className="resume-modal-body">
-                    <iframe
-                        src={`${RESUME_URL}#view=FitH`}
-                        title="Adnan Rizvi Resume"
-                        className="resume-pdf-frame"
-                    />
+                <div className="resume-modal-body" data-lenis-prevent>
+                    <div className="resume-pages-stack">
+                        <img
+                            src={RESUME_PREVIEW_URL}
+                            alt="Adnan Rizvi Resume"
+                            className="resume-page-canvas"
+                        />
+                    </div>
                 </div>
             </div>
         </div>,
