@@ -11,13 +11,11 @@ const LenisProvider = ({ children }) => {
 
     useEffect(() => {
         const lenis = new Lenis({
-            lerp: 0.085,
-            duration: 1.15,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            lerp: 0.14,
             orientation: 'vertical',
             gestureOrientation: 'vertical',
             smoothWheel: true,
-            wheelMultiplier: 0.95,
+            wheelMultiplier: 1.1,
             smoothTouch: false,
             touchMultiplier: 1.6,
             infinite: false,

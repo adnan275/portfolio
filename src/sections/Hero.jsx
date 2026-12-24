@@ -1,15 +1,17 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import ParticleBackground3D from '../components/ParticleBackground3D';
 import TypingAnimation from '../components/TypingAnimation';
 import Magnetic from '../components/Magnetic';
 import ScrambleText from '../components/ScrambleText';
+import ResumeModal from '../components/ResumeModal';
 import { useLenis } from '../components/LenisProvider';
 import '../styles/Hero.css';
 
 const Hero = () => {
     const lenisRef = useLenis();
     const heroRef = useRef(null);
+    const [resumeOpen, setResumeOpen] = useState(false);
 
     const { scrollYProgress } = useScroll({
         target: heroRef,
@@ -171,11 +173,10 @@ const Hero = () => {
                         </button>
                     </Magnetic>
                     <Magnetic strength={0.2}>
-                        <a
-                            href="/ADNAN_RIZVI_Resume.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <button
+                            type="button"
                             className="btn btn-outline"
+                            onClick={() => setResumeOpen(true)}
                         >
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -185,10 +186,12 @@ const Hero = () => {
                                 <polyline points="10 9 9 9 8 9" />
                             </svg>
                             <span>Check Out Resume</span>
-                        </a>
+                        </button>
                     </Magnetic>
                 </motion.div>
             </motion.div>
+
+            <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
 
             <motion.div
                 className="scroll-indicator"
