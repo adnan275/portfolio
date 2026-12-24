@@ -6,8 +6,6 @@
     justify-content: center;
     overflow: hidden;
     padding-top: 80px;
-    transform-style: preserve-3d;
-    perspective: 2000px;
 }
 
 .hero-background {
@@ -19,17 +17,14 @@
     z-index: var(--z-background);
     overflow: hidden;
     background: #000000;
-    transform-style: preserve-3d;
 }
 
 .glow-blob {
     position: absolute;
-    filter: blur(80px);
     border-radius: 50%;
     animation: pulse-glow 12s ease-in-out infinite alternate;
-    will-change: transform;
+    will-change: transform, opacity;
     transform: translateZ(0);
-    contain: paint;
 }
 
 .glow-blob-1 {
